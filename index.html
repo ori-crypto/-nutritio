@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)file:///Users/ori/Downloads/index_4.html -->
+<html lang="he" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="תזונה חכמה">
+<title>תזונה חכמה</title>
+<link rel="stylesheet" href="./תזונה חכמה2_files/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f2f2f7;color:#1c1c1e;}
+:root{
+  --green:#2e7d32;--g2:#43a047;--gl:#e8f5e9;--gd:#1b5e20;
+  --amber:#f57c00;--al:#fff3e0;--ad:#e65100;
+  --red:#d32f2f;--rl:#ffebee;
+  --teal:#00796b;--tl:#e0f2f1;--td:#004d40;
+  --blue:#1565c0;--bl:#e3f2fd;
+  --purple:#6a1b9a;--pl:#f3e5f5;
+  --gray:#6d6d72;--brd:#e5e5ea;--bg:#f2f2f7;--card:#fff;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root{--card:#1c1c1e;--bg:#000;--brd:#38383a;}
+  body{background:#000;color:#f2f2f7;}
+  input,select,textarea{background:#2c2c2e!important;color:#f2f2f7!important;border-color:#48484a!important;}
+  .qb,.tip-i,.wst,.mc,.mbox,.ins-i,.cfc,.nwrap{background:#2c2c2e!important;}
+  .bcl{background:#3a3a3c!important;color:#ebebf5!important;}
+  .sov,.pov{background:rgba(0,0,0,.75)!important;}
+  .sc,.pbox{background:#1c1c1e!important;}
+}
+#app{max-width:430px;margin:0 auto;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);}
+.hdr{background:var(--green);color:#fff;padding:calc(var(--st)+10px) 14px 11px;flex-shrink:0;}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;}
+.hdr h1{font-size:18px;font-weight:700;}
+.hdr .hsub{font-size:11px;opacity:.8;margin-top:1px;}
+.gbadge{background:rgba(255,255,255,.22);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;margin-top:2px;}
+.tabs{display:flex;background:var(--card);border-bottom:0.5px solid var(--brd);flex-shrink:0;}
+.tab{flex:1;padding:7px 2px 6px;font-size:9px;text-align:center;cursor:pointer;color:var(--gray);border-bottom:2px solid transparent;user-select:none;transition:color .2s;}
+.tab i{display:block;font-size:18px;margin-bottom:1px;}
+.tab.active{color:var(--green);border-bottom-color:var(--green);font-weight:700;}
+.screens{flex:1;overflow:hidden;}
+.screen{display:none;height:100%;overflow-y:auto;padding:12px 12px calc(var(--sb)+12px);}
+.screen.active{display:block;}
+
+/* TODAY */
+.ring-card{display:flex;align-items:center;gap:12px;background:var(--gl);border-radius:15px;padding:12px;margin-bottom:10px;}
+.rsvg{position:relative;width:82px;height:82px;flex-shrink:0;}
+.rsvg svg{transform:rotate(-90deg);}
+.rcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.rcn{font-size:15px;font-weight:700;color:var(--gd);}
+.rcl{font-size:9px;color:var(--green);font-weight:500;}
+.cinfo h2{font-size:13px;font-weight:700;color:var(--gd);}
+.cinfo p{font-size:11px;color:var(--green);margin-top:2px;}
+.cst{font-size:11px;margin-top:5px;font-weight:600;}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;}
+.mc{background:var(--card);border-radius:10px;padding:8px 5px;text-align:center;border:0.5px solid var(--brd);}
+.mv{font-size:14px;font-weight:700;}
+.mlbl{font-size:9px;color:var(--gray);margin-top:1px;}
+.mbar{height:3px;border-radius:2px;background:var(--brd);margin-top:5px;}
+.mfill{height:100%;border-radius:2px;}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.stitle{font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.3px;}
+.bsm{background:var(--green);color:#fff;border:none;border-radius:18px;padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:2px;}
+.meal-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:0.5px solid var(--brd);}
+.micon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.minfo{flex:1;min-width:0;}
+.mname{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mdet{font-size:10px;color:var(--gray);margin-top:1px;}
+.mcal{font-size:11px;font-weight:700;color:var(--gray);white-space:nowrap;}
+.delbtn{background:none;border:none;color:var(--red);font-size:14px;cursor:pointer;padding:3px;opacity:.6;flex-shrink:0;}
+.note-row{background:var(--al);border-radius:8px;padding:7px 9px;margin:3px 0;font-size:11px;color:var(--ad);display:flex;justify-content:space-between;align-items:center;}
+
+/* PROFILE CARD */
+.profile-card{background:var(--card);border:0.5px solid var(--brd);border-radius:13px;padding:12px;margin-bottom:10px;}
+.pc-row{display:flex;align-items:center;gap:10px;}
+.pc-avatar{width:44px;height:44px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.pc-info h3{font-size:13px;font-weight:700;}
+.pc-info p{font-size:11px;color:var(--gray);margin-top:2px;}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px;}
+.pcs{text-align:center;background:var(--bg);border-radius:8px;padding:7px 4px;}
+.pcs-val{font-size:14px;font-weight:700;color:var(--green);}
+.pcs-lbl{font-size:9px;color:var(--gray);}
+
+/* ADD */
+.sb{position:relative;margin-bottom:10px;}
+.sb i{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:16px;}
+.sb input{width:100%;padding:9px 34px 9px 9px;border:0.5px solid var(--brd);border-radius:10px;font-size:14px;background:var(--card);color:inherit;outline:none;}
+.sb input:focus{border-color:var(--green);}
+.cat-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none;}
+.cat-tabs::-webkit-scrollbar{display:none;}
+.cat-tab{background:var(--card);border:0.5px solid var(--brd);border-radius:16px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--gray);flex-shrink:0;}
+.cat-tab.active{background:var(--green);color:#fff;border-color:var(--green);}
+.ql{font-size:10px;color:var(--gray);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:11px;}
+.qb{background:var(--card);border:0.5px solid var(--brd);border-radius:10px;padding:9px;cursor:pointer;text-align:right;transition:transform .1s;}
+.qb:active{transform:scale(.97);}
+.qe{font-size:20px;}
+.qn{font-size:11px;font-weight:600;margin-top:3px;}
+.qc{font-size:10px;color:var(--gray);margin-top:1px;}
+.ri{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid var(--brd);cursor:pointer;}
+.rie{font-size:19px;flex-shrink:0;}
+.rii{flex:1;min-width:0;}
+.rin{font-size:12px;font-weight:600;}
+.rim{font-size:10px;color:var(--gray);margin-top:1px;}
+.radd{background:var(--gl);color:var(--gd);border:none;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0;}
+.no-res{text-align:center;padding:18px 0;color:var(--gray);font-size:12px;}
+.cfc{background:var(--bl);border-radius:10px;padding:10px;margin-bottom:11px;border:0.5px solid #90caf9;}
+.cfc h4{font-size:11px;font-weight:700;color:var(--blue);margin-bottom:7px;}
+.cfrow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;margin-bottom:6px;}
+.cfrow input{padding:7px 4px;border:0.5px solid var(--brd);border-radius:7px;font-size:12px;background:var(--card);color:inherit;text-align:center;}
+.cfrow input:first-child{text-align:right;}
+.cflbl{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;margin-bottom:3px;}
+.cflbl span{font-size:9px;color:var(--gray);text-align:center;font-weight:700;}
+.cflbl span:first-child{text-align:right;}
+.bblu{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:8px;width:100%;font-size:12px;font-weight:700;cursor:pointer;}
+
+/* WEEK */
+.wchart{background:var(--card);border:0.5px solid var(--brd);border-radius:14px;padding:12px;margin-bottom:10px;}
+.wct{font-size:10px;color:var(--gray);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px;}
+.bars{display:flex;align-items:flex-end;gap:4px;height:75px;}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.bbar{width:100%;border-radius:3px 3px 0 0;min-height:3px;}
+.bday{font-size:9px;color:var(--gray);}
+.btoday .bday{color:var(--green);font-weight:700;}
+.wleg{display:flex;gap:10px;margin-top:7px;font-size:9px;color:var(--gray);}
+.ldot{width:7px;height:7px;border-radius:2px;display:inline-block;margin-left:2px;}
+.wstats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;}
+.wst{background:var(--card);border:0.5px solid var(--brd);border-radius:10px;padding:10px;}
+.wsv{font-size:17px;font-weight:700;}
+.wsl{font-size:10px;color:var(--gray);margin-top:1px;}
+.ins-i{display:flex;gap:8px;border-radius:10px;padding:10px;margin-bottom:6px;}
+.ins-i i{font-size:17px;flex-shrink:0;margin-top:1px;}
+.it{font-size:11px;font-weight:700;margin-bottom:2px;}
+.ix{font-size:10px;line-height:1.5;}
+
+/* TIPS */
+.tip-hero{background:var(--tl);border-radius:14px;padding:13px;text-align:center;margin-bottom:10px;}
+.thi{font-size:32px;margin-bottom:4px;}
+.tip-hero h2{font-size:13px;font-weight:700;color:var(--td);}
+.tip-hero p{font-size:10px;color:var(--teal);margin-top:2px;}
+.tstl{font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.3px;margin:11px 0 5px;}
+.tip-i{background:var(--card);border:0.5px solid var(--brd);border-radius:10px;padding:10px;margin-bottom:6px;display:flex;gap:8px;}
+.tip-i i{font-size:17px;flex-shrink:0;margin-top:1px;}
+.tt{font-size:11px;font-weight:700;margin-bottom:1px;}
+.tx{font-size:10px;color:var(--gray);line-height:1.5;}
+.nwrap{background:var(--al);border-radius:10px;padding:10px;margin-bottom:10px;}
+.nwrap h4{font-size:11px;font-weight:700;color:var(--ad);margin-bottom:6px;}
+.nta{width:100%;padding:7px;border:0.5px solid var(--amber);border-radius:7px;font-size:12px;background:#fff;color:#333;resize:none;height:60px;outline:none;font-family:inherit;}
+.bam{background:var(--amber);color:#fff;border:none;border-radius:8px;padding:8px;width:100%;font-size:12px;font-weight:700;cursor:pointer;margin-top:5px;}
+.hcard{background:var(--pl);border-radius:14px;padding:12px;margin-top:10px;}
+.hcard h3{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:8px;}
+.hstep{display:flex;gap:7px;align-items:flex-start;margin-bottom:6px;}
+.hnum{width:18px;height:18px;border-radius:50%;background:var(--purple);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.htxt{font-size:10px;color:#4a148c;line-height:1.5;}
+
+/* SETUP OVERLAY */
+.sov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto;}
+.sov.open{display:flex;}
+.sc{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:360px;}
+.sc h2{font-size:16px;font-weight:700;margin-bottom:3px;}
+.sc>p{font-size:11px;color:var(--gray);margin-bottom:14px;}
+.slbl{font-size:11px;font-weight:700;margin-bottom:4px;color:var(--gray);}
+.sopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;}
+.sopt{border:1.5px solid var(--brd);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;transition:all .2s;}
+.sopt.active{border-color:var(--green);background:var(--gl);}
+.soi{font-size:19px;margin-bottom:2px;}
+.son{font-size:10px;font-weight:700;}
+.soc{font-size:9px;color:var(--gray);}
+.sinp{width:100%;padding:9px;border:0.5px solid var(--brd);border-radius:10px;font-size:13px;background:var(--card);color:inherit;margin-bottom:11px;outline:none;}
+.bgr{background:var(--green);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-size:14px;font-weight:700;cursor:pointer;}
+
+/* PORTION MODAL */
+.pov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-end;}
+.pov.open{display:flex;}
+.pbox{background:var(--card);border-radius:18px 18px 0 0;padding:15px 15px calc(var(--sb)+15px);width:100%;max-width:430px;margin:0 auto;}
+.pbox h3{font-size:14px;font-weight:700;margin-bottom:2px;}
+.psub{font-size:10px;color:var(--gray);margin-bottom:11px;}
+.pdisp{text-align:center;font-size:25px;font-weight:700;color:var(--green);margin:6px 0 11px;}
+.punit{font-size:11px;color:var(--gray);text-align:center;margin-bottom:2px;}
+input[type=range]{width:100%;margin-bottom:4px;accent-color:var(--green);}
+.rlbl{display:flex;justify-content:space-between;font-size:9px;color:var(--gray);margin-bottom:10px;}
+.ptsel{width:100%;padding:8px;border:0.5px solid var(--brd);border-radius:8px;font-size:12px;background:var(--card);color:inherit;margin-bottom:10px;outline:none;}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.bcl{background:var(--bg);border:0.5px solid var(--brd);color:var(--gray);padding:10px;border-radius:10px;font-size:12px;cursor:pointer;font-weight:600;}
+.bcf{background:var(--green);border:none;color:#fff;padding:10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
+
+.toast{position:fixed;bottom:65px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:7px 15px;border-radius:17px;font-size:11px;font-weight:700;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="hrow">
+      <div><h1>🥗 תזונה חכמה</h1><p class="hsub" id="hdate">יום רביעי, 24 ביוני</p></div>
+      <div class="gbadge" onclick="openSetup()" id="gbadge">⚙️ הגדרות</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="sw(&#39;today&#39;)"><i class="ti ti-home"></i>היום</div>
+    <div class="tab" onclick="sw(&#39;add&#39;)"><i class="ti ti-plus"></i>הוסף</div>
+    <div class="tab" onclick="sw(&#39;week&#39;)"><i class="ti ti-chart-bar"></i>שבוע</div>
+    <div class="tab" onclick="sw(&#39;profile&#39;)"><i class="ti ti-user"></i>פרופיל</div>
+    <div class="tab" onclick="sw(&#39;tips&#39;)"><i class="ti ti-bulb"></i>טיפים</div>
+  </div>
+  <div class="screens">
+
+    <!-- TODAY -->
+    <div class="screen active" id="screen-today">
+      <div class="ring-card">
+        <div class="rsvg">
+          <svg width="82" height="82" viewBox="0 0 82 82">
+            <circle cx="41" cy="41" r="34" fill="none" stroke="#a5d6a7" stroke-width="8"></circle>
+            <circle cx="41" cy="41" r="34" fill="none" stroke="#2e7d32" stroke-width="8" stroke-dasharray="214" id="rarc" stroke-dashoffset="214" stroke-linecap="round" style="stroke-dashoffset: 213.628; stroke: rgb(46, 125, 50);"></circle>
+          </svg>
+          <div class="rcenter"><span class="rcn" id="rnum">0</span><span class="rcl">קק"ל</span></div>
+        </div>
+        <div class="cinfo">
+          <h2 id="crem">נותרו 2,000 קק"ל</h2>
+          <p id="cgl">יעד: 2,000 קק"ל</p>
+          <p class="cst" id="cst" style="color: var(--blue);">הגדר יעד ⚙️</p>
+        </div>
+      </div>
+      <div class="macros">
+        <div class="mc"><div class="mv" id="mp" style="color:#d32f2f;">0<span style="font-size:9px">ג'</span></div><div class="mlbl">חלבון</div><div class="mbar"><div class="mfill" id="mfp" style="background:#d32f2f;width:0%"></div></div></div>
+        <div class="mc"><div class="mv" id="mc2" style="color:#f57c00;">0<span style="font-size:9px">ג'</span></div><div class="mlbl">פחמימות</div><div class="mbar"><div class="mfill" id="mfc" style="background:#f57c00;width:0%"></div></div></div>
+        <div class="mc"><div class="mv" id="mf2" style="color:#1565c0;">0<span style="font-size:9px">ג'</span></div><div class="mlbl">שומן</div><div class="mbar"><div class="mfill" id="mff" style="background:#1565c0;width:0%"></div></div></div>
+      </div>
+      <div class="sh"><span class="stitle">ארוחות היום</span><button class="bsm" onclick="sw(&#39;add&#39;)"><i class="ti ti-plus"></i> הוסף</button></div>
+      <div id="mlist"><div style="text-align:center;padding:16px 0;color:var(--gray);font-size:12px;">עדיין לא הוספת ארוחות 🍽️</div></div>
+      <div id="nsec" style="display:none;margin-top:9px;">
+        <div class="sh"><span class="stitle">הערות אישיות</span></div>
+        <div id="nlist"></div>
+      </div>
+    </div>
+
+    <!-- ADD -->
+    <div class="screen" id="screen-add">
+      <div class="sb"><i class="ti ti-search"></i><input type="text" id="fsearch" placeholder="חפש מזון... (עוף, קינדר, פיצה...)" oninput="doSearch(this.value)"></div>
+      <div id="acont">
+        <div class="cat-tabs" id="cattabs"><div class="cat-tab active" onclick="setCat(&#39;all&#39;)">🌟 הכל</div><div class="cat-tab " onclick="setCat(&#39;🥚 ביצים ומוצרי חלב&#39;)">🥚 ביצים ומוצרי חלב</div><div class="cat-tab " onclick="setCat(&#39;🍗 בשר ועוף&#39;)">🍗 בשר ועוף</div><div class="cat-tab " onclick="setCat(&#39;🐟 דגים&#39;)">🐟 דגים</div><div class="cat-tab " onclick="setCat(&#39;🍞 פחמימות ולחם&#39;)">🍞 פחמימות ולחם</div><div class="cat-tab " onclick="setCat(&#39;🥦 ירקות&#39;)">🥦 ירקות</div><div class="cat-tab " onclick="setCat(&#39;🍎 פירות&#39;)">🍎 פירות</div><div class="cat-tab " onclick="setCat(&#39;🫘 קטניות&#39;)">🫘 קטניות</div><div class="cat-tab " onclick="setCat(&#39;🥜 אגוזים וזרעים&#39;)">🥜 אגוזים וזרעים</div><div class="cat-tab " onclick="setCat(&#39;🫒 שמנים ורטבים&#39;)">🫒 שמנים ורטבים</div><div class="cat-tab " onclick="setCat(&#39;🇮🇱 אוכל ישראלי&#39;)">🇮🇱 אוכל ישראלי</div><div class="cat-tab " onclick="setCat(&#39;🍔 פסט פוד&#39;)">🍔 פסט פוד</div><div class="cat-tab " onclick="setCat(&#39;🍫 ממתקים וחטיפים&#39;)">🍫 ממתקים וחטיפים</div><div class="cat-tab " onclick="setCat(&#39;🥐 מאפים&#39;)">🥐 מאפים</div><div class="cat-tab " onclick="setCat(&#39;☕ משקאות&#39;)">☕ משקאות</div></div>
+        <div class="cfc">
+          <h4>✏️ הוסף מזון שאין ברשימה</h4>
+          <div class="cflbl"><span>שם המזון</span><span>קק"ל</span><span>חלבון ג'</span><span>פחמימות ג'</span></div>
+          <div class="cfrow">
+            <input type="text" id="cfn" placeholder="שם...">
+            <input type="number" id="cfc2" placeholder="350">
+            <input type="number" id="cfp2" placeholder="10">
+            <input type="number" id="cfc3" placeholder="40">
+          </div>
+          <button class="bblu" onclick="addCF()">+ הוסף ידנית</button>
+        </div>
+        <div class="ql" id="catlabel">⚡ כל המזונות</div>
+        <div id="foodlist">
+    <div class="ri" onclick="openPov(&#39;ביצה&#39;,78,&#39;🥚&#39;,6,0.6,5)">
+      <div class="rie">🥚</div>
+      <div class="rii"><div class="rin">ביצה</div><div class="rim">ח:6ג' | פ:0.6ג' | ש:5ג' — 78 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ביצה קשה&#39;,78,&#39;🥚&#39;,6.3,0.6,5.3)">
+      <div class="rie">🥚</div>
+      <div class="rii"><div class="rin">ביצה קשה</div><div class="rim">ח:6.3ג' | פ:0.6ג' | ש:5.3ג' — 78 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ביצה מטוגנת&#39;,92,&#39;🍳&#39;,6.3,0.4,7)">
+      <div class="rie">🍳</div>
+      <div class="rii"><div class="rin">ביצה מטוגנת</div><div class="rim">ח:6.3ג' | פ:0.4ג' | ש:7ג' — 92 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חלב 3%&#39;,61,&#39;🥛&#39;,3.2,4.8,3.2)">
+      <div class="rie">🥛</div>
+      <div class="rii"><div class="rin">חלב 3%</div><div class="rim">ח:3.2ג' | פ:4.8ג' | ש:3.2ג' — 61 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חלב 1%&#39;,42,&#39;🥛&#39;,3.4,4.9,1)">
+      <div class="rie">🥛</div>
+      <div class="rii"><div class="rin">חלב 1%</div><div class="rim">ח:3.4ג' | פ:4.9ג' | ש:1ג' — 42 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;יוגורט 3%&#39;,61,&#39;🫙&#39;,3.5,4.7,3)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">יוגורט 3%</div><div class="rim">ח:3.5ג' | פ:4.7ג' | ש:3ג' — 61 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;יוגורט 0%&#39;,40,&#39;🫙&#39;,4,5,0.2)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">יוגורט 0%</div><div class="rim">ח:4ג' | פ:5ג' | ש:0.2ג' — 40 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;יוגורט יווני&#39;,97,&#39;🫙&#39;,9,3.6,5)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">יוגורט יווני</div><div class="rim">ח:9ג' | פ:3.6ג' | ש:5ג' — 97 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לבן 5%&#39;,72,&#39;🍶&#39;,4,5.5,3.6)">
+      <div class="rie">🍶</div>
+      <div class="rii"><div class="rin">לבן 5%</div><div class="rim">ח:4ג' | פ:5.5ג' | ש:3.6ג' — 72 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינה צהובה&#39;,380,&#39;🧀&#39;,23,1.3,31)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">גבינה צהובה</div><div class="rim">ח:23ג' | פ:1.3ג' | ש:31ג' — 380 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינה לבנה 5%&#39;,100,&#39;🧀&#39;,10,3,5)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">גבינה לבנה 5%</div><div class="rim">ח:10ג' | פ:3ג' | ש:5ג' — 100 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינה לבנה 9%&#39;,130,&#39;🧀&#39;,9,3,9)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">גבינה לבנה 9%</div><div class="rim">ח:9ג' | פ:3ג' | ש:9ג' — 130 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינת קוטג\&#39;&#39;,98,&#39;🫙&#39;,11,3.4,4.3)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">גבינת קוטג'</div><div class="rim">ח:11ג' | פ:3.4ג' | ש:4.3ג' — 98 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינה בולגרית&#39;,260,&#39;🧀&#39;,16,1,22)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">גבינה בולגרית</div><div class="rim">ח:16ג' | פ:1ג' | ש:22ג' — 260 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינה מוצרלה&#39;,280,&#39;🧀&#39;,22,2.2,22)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">גבינה מוצרלה</div><div class="rim">ח:22ג' | פ:2.2ג' | ש:22ג' — 280 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גבינת פטה&#39;,264,&#39;🧀&#39;,14,4,21)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">גבינת פטה</div><div class="rim">ח:14ג' | פ:4ג' | ש:21ג' — 264 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שמנת חמוצה&#39;,193,&#39;🥣&#39;,3.2,3.6,19)">
+      <div class="rie">🥣</div>
+      <div class="rii"><div class="rin">שמנת חמוצה</div><div class="rim">ח:3.2ג' | פ:3.6ג' | ש:19ג' — 193 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שמנת 38%&#39;,345,&#39;🥛&#39;,2.1,2.8,36)">
+      <div class="rie">🥛</div>
+      <div class="rii"><div class="rin">שמנת 38%</div><div class="rim">ח:2.1ג' | פ:2.8ג' | ש:36ג' — 345 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ריקוטה&#39;,174,&#39;🧀&#39;,11,3,13)">
+      <div class="rie">🧀</div>
+      <div class="rii"><div class="rin">ריקוטה</div><div class="rim">ח:11ג' | פ:3ג' | ש:13ג' — 174 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חזה עוף&#39;,165,&#39;🍗&#39;,31,0,3.6)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">חזה עוף</div><div class="rim">ח:31ג' | פ:0ג' | ש:3.6ג' — 165 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוק עוף&#39;,215,&#39;🍗&#39;,26,0,12)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">שוק עוף</div><div class="rim">ח:26ג' | פ:0ג' | ש:12ג' — 215 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;כנף עוף&#39;,203,&#39;🍗&#39;,18,0,14)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">כנף עוף</div><div class="rim">ח:18ג' | פ:0ג' | ש:14ג' — 203 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פרגית&#39;,180,&#39;🍗&#39;,24,0,9)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">פרגית</div><div class="rim">ח:24ג' | פ:0ג' | ש:9ג' — 180 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;כבד עוף&#39;,172,&#39;🍗&#39;,24,1,8)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">כבד עוף</div><div class="rim">ח:24ג' | פ:1ג' | ש:8ג' — 172 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שניצל עוף&#39;,230,&#39;🍗&#39;,20,12,11)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">שניצל עוף</div><div class="rim">ח:20ג' | פ:12ג' | ש:11ג' — 230 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טחון בקר 15%&#39;,250,&#39;🥩&#39;,17,0,20)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">טחון בקר 15%</div><div class="rim">ח:17ג' | פ:0ג' | ש:20ג' — 250 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טחון בקר 5%&#39;,155,&#39;🥩&#39;,22,0,7)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">טחון בקר 5%</div><div class="rim">ח:22ג' | פ:0ג' | ש:7ג' — 155 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סטייק אנטריקוט&#39;,271,&#39;🥩&#39;,26,0,18)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">סטייק אנטריקוט</div><div class="rim">ח:26ג' | פ:0ג' | ש:18ג' — 271 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סטייק פילה&#39;,200,&#39;🥩&#39;,28,0,9)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">סטייק פילה</div><div class="rim">ח:28ג' | פ:0ג' | ש:9ג' — 200 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;נקניקיות&#39;,290,&#39;🌭&#39;,12,3,26)">
+      <div class="rie">🌭</div>
+      <div class="rii"><div class="rin">נקניקיות</div><div class="rim">ח:12ג' | פ:3ג' | ש:26ג' — 290 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;נקניק&#39;,300,&#39;🌭&#39;,11,2,28)">
+      <div class="rie">🌭</div>
+      <div class="rii"><div class="rin">נקניק</div><div class="rim">ח:11ג' | פ:2ג' | ש:28ג' — 300 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קבב (מנה)&#39;,320,&#39;🥩&#39;,22,5,24)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">קבב (מנה)</div><div class="rim">ח:22ג' | פ:5ג' | ש:24ג' — 320 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;כבש טחון&#39;,282,&#39;🥩&#39;,17,0,23)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">כבש טחון</div><div class="rim">ח:17ג' | פ:0ג' | ש:23ג' — 282 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טונה בקופסה&#39;,116,&#39;🐟&#39;,26,0,1)">
+      <div class="rie">🐟</div>
+      <div class="rii"><div class="rin">טונה בקופסה</div><div class="rim">ח:26ג' | פ:0ג' | ש:1ג' — 116 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סלמון&#39;,208,&#39;🐠&#39;,20,0,13)">
+      <div class="rie">🐠</div>
+      <div class="rii"><div class="rin">סלמון</div><div class="rim">ח:20ג' | פ:0ג' | ש:13ג' — 208 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בס ים&#39;,124,&#39;🐟&#39;,24,0,2.5)">
+      <div class="rie">🐟</div>
+      <div class="rii"><div class="rin">בס ים</div><div class="rim">ח:24ג' | פ:0ג' | ש:2.5ג' — 124 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שרימפס&#39;,99,&#39;🦐&#39;,24,0.2,0.3)">
+      <div class="rie">🦐</div>
+      <div class="rii"><div class="rin">שרימפס</div><div class="rim">ח:24ג' | פ:0.2ג' | ש:0.3ג' — 99 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סרדינים&#39;,208,&#39;🐟&#39;,25,0,11)">
+      <div class="rie">🐟</div>
+      <div class="rii"><div class="rin">סרדינים</div><div class="rim">ח:25ג' | פ:0ג' | ש:11ג' — 208 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מקרל&#39;,205,&#39;🐠&#39;,19,0,14)">
+      <div class="rie">🐠</div>
+      <div class="rii"><div class="rin">מקרל</div><div class="rim">ח:19ג' | פ:0ג' | ש:14ג' — 205 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;דניס&#39;,105,&#39;🐟&#39;,20,0,3)">
+      <div class="rie">🐟</div>
+      <div class="rii"><div class="rin">דניס</div><div class="rim">ח:20ג' | פ:0ג' | ש:3ג' — 105 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קלמרי&#39;,92,&#39;🦑&#39;,16,3.1,1.4)">
+      <div class="rie">🦑</div>
+      <div class="rii"><div class="rin">קלמרי</div><div class="rim">ח:16ג' | פ:3.1ג' | ש:1.4ג' — 92 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אורז לבן מבושל&#39;,130,&#39;🍚&#39;,2.7,28,0.3)">
+      <div class="rie">🍚</div>
+      <div class="rii"><div class="rin">אורז לבן מבושל</div><div class="rim">ח:2.7ג' | פ:28ג' | ש:0.3ג' — 130 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אורז מלא מבושל&#39;,112,&#39;🍚&#39;,2.6,23,0.9)">
+      <div class="rie">🍚</div>
+      <div class="rii"><div class="rin">אורז מלא מבושל</div><div class="rim">ח:2.6ג' | פ:23ג' | ש:0.9ג' — 112 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פסטה מבושלת&#39;,158,&#39;🍝&#39;,5.8,31,0.9)">
+      <div class="rie">🍝</div>
+      <div class="rii"><div class="rin">פסטה מבושלת</div><div class="rim">ח:5.8ג' | פ:31ג' | ש:0.9ג' — 158 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לחם מחיטה מלאה&#39;,247,&#39;🍞&#39;,13,41,3.4)">
+      <div class="rie">🍞</div>
+      <div class="rii"><div class="rin">לחם מחיטה מלאה</div><div class="rim">ח:13ג' | פ:41ג' | ש:3.4ג' — 247 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לחם לבן&#39;,265,&#39;🍞&#39;,9,49,3.2)">
+      <div class="rie">🍞</div>
+      <div class="rii"><div class="rin">לחם לבן</div><div class="rim">ח:9ג' | פ:49ג' | ש:3.2ג' — 265 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פיתה&#39;,270,&#39;🫓&#39;,9,55,1.5)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">פיתה</div><div class="rim">ח:9ג' | פ:55ג' | ש:1.5ג' — 270 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לאפה&#39;,290,&#39;🫓&#39;,8,56,4)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">לאפה</div><div class="rim">ח:8ג' | פ:56ג' | ש:4ג' — 290 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לחמניה&#39;,265,&#39;🥖&#39;,9,49,3.5)">
+      <div class="rie">🥖</div>
+      <div class="rii"><div class="rin">לחמניה</div><div class="rim">ח:9ג' | פ:49ג' | ש:3.5ג' — 265 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קוסקוס מבושל&#39;,112,&#39;🍲&#39;,3.8,23,0.2)">
+      <div class="rie">🍲</div>
+      <div class="rii"><div class="rin">קוסקוס מבושל</div><div class="rim">ח:3.8ג' | פ:23ג' | ש:0.2ג' — 112 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בולגור מבושל&#39;,83,&#39;🌾&#39;,3.1,18,0.2)">
+      <div class="rie">🌾</div>
+      <div class="rii"><div class="rin">בולגור מבושל</div><div class="rim">ח:3.1ג' | פ:18ג' | ש:0.2ג' — 83 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בטטה&#39;,86,&#39;🍠&#39;,1.6,20,0.1)">
+      <div class="rie">🍠</div>
+      <div class="rii"><div class="rin">בטטה</div><div class="rim">ח:1.6ג' | פ:20ג' | ש:0.1ג' — 86 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תפוח אדמה מבושל&#39;,87,&#39;🥔&#39;,1.9,20,0.1)">
+      <div class="rie">🥔</div>
+      <div class="rii"><div class="rin">תפוח אדמה מבושל</div><div class="rim">ח:1.9ג' | פ:20ג' | ש:0.1ג' — 87 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קינואה מבושלת&#39;,120,&#39;🌾&#39;,4.4,22,1.9)">
+      <div class="rie">🌾</div>
+      <div class="rii"><div class="rin">קינואה מבושלת</div><div class="rim">ח:4.4ג' | פ:22ג' | ש:1.9ג' — 120 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שיבולת שועל&#39;,389,&#39;🌾&#39;,17,66,7)">
+      <div class="rie">🌾</div>
+      <div class="rii"><div class="rin">שיבולת שועל</div><div class="rim">ח:17ג' | פ:66ג' | ש:7ג' — 389 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גרנולה&#39;,450,&#39;🥣&#39;,10,63,18)">
+      <div class="rie">🥣</div>
+      <div class="rii"><div class="rin">גרנולה</div><div class="rim">ח:10ג' | פ:63ג' | ש:18ג' — 450 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קורנפלקס&#39;,357,&#39;🥣&#39;,8,84,0.7)">
+      <div class="rie">🥣</div>
+      <div class="rii"><div class="rin">קורנפלקס</div><div class="rim">ח:8ג' | פ:84ג' | ש:0.7ג' — 357 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;עגבנייה&#39;,18,&#39;🍅&#39;,0.9,3.9,0.2)">
+      <div class="rie">🍅</div>
+      <div class="rii"><div class="rin">עגבנייה</div><div class="rim">ח:0.9ג' | פ:3.9ג' | ש:0.2ג' — 18 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מלפפון&#39;,15,&#39;🥒&#39;,0.7,3.6,0.1)">
+      <div class="rie">🥒</div>
+      <div class="rii"><div class="rin">מלפפון</div><div class="rim">ח:0.7ג' | פ:3.6ג' | ש:0.1ג' — 15 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גזר&#39;,41,&#39;🥕&#39;,0.9,10,0.2)">
+      <div class="rie">🥕</div>
+      <div class="rii"><div class="rin">גזר</div><div class="rim">ח:0.9ג' | פ:10ג' | ש:0.2ג' — 41 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פלפל אדום&#39;,31,&#39;🌶&#39;,1,6,0.3)">
+      <div class="rie">🌶</div>
+      <div class="rii"><div class="rin">פלפל אדום</div><div class="rim">ח:1ג' | פ:6ג' | ש:0.3ג' — 31 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פלפל ירוק&#39;,20,&#39;🫑&#39;,0.9,4.6,0.2)">
+      <div class="rie">🫑</div>
+      <div class="rii"><div class="rin">פלפל ירוק</div><div class="rim">ח:0.9ג' | פ:4.6ג' | ש:0.2ג' — 20 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חסה&#39;,15,&#39;🥬&#39;,1.4,2.9,0.2)">
+      <div class="rie">🥬</div>
+      <div class="rii"><div class="rin">חסה</div><div class="rim">ח:1.4ג' | פ:2.9ג' | ש:0.2ג' — 15 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ברוקולי&#39;,34,&#39;🥦&#39;,2.8,7,0.4)">
+      <div class="rie">🥦</div>
+      <div class="rii"><div class="rin">ברוקולי</div><div class="rim">ח:2.8ג' | פ:7ג' | ש:0.4ג' — 34 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;כרובית&#39;,25,&#39;🥦&#39;,1.9,5,0.3)">
+      <div class="rie">🥦</div>
+      <div class="rii"><div class="rin">כרובית</div><div class="rim">ח:1.9ג' | פ:5ג' | ש:0.3ג' — 25 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תרד&#39;,23,&#39;🥬&#39;,2.9,3.6,0.4)">
+      <div class="rie">🥬</div>
+      <div class="rii"><div class="rin">תרד</div><div class="rim">ח:2.9ג' | פ:3.6ג' | ש:0.4ג' — 23 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בצל&#39;,40,&#39;🧅&#39;,1.1,9,0.1)">
+      <div class="rie">🧅</div>
+      <div class="rii"><div class="rin">בצל</div><div class="rim">ח:1.1ג' | פ:9ג' | ש:0.1ג' — 40 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חציל&#39;,25,&#39;🍆&#39;,1,6,0.2)">
+      <div class="rie">🍆</div>
+      <div class="rii"><div class="rin">חציל</div><div class="rim">ח:1ג' | פ:6ג' | ש:0.2ג' — 25 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קישוא&#39;,17,&#39;🥒&#39;,1.2,3.1,0.3)">
+      <div class="rie">🥒</div>
+      <div class="rii"><div class="rin">קישוא</div><div class="rim">ח:1.2ג' | פ:3.1ג' | ש:0.3ג' — 17 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תירס מבושל&#39;,86,&#39;🌽&#39;,3.3,19,1.4)">
+      <div class="rie">🌽</div>
+      <div class="rii"><div class="rin">תירס מבושל</div><div class="rim">ח:3.3ג' | פ:19ג' | ש:1.4ג' — 86 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;כרוב&#39;,25,&#39;🥬&#39;,1.3,5.8,0.1)">
+      <div class="rie">🥬</div>
+      <div class="rii"><div class="rin">כרוב</div><div class="rim">ח:1.3ג' | פ:5.8ג' | ש:0.1ג' — 25 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אספרגוס&#39;,20,&#39;🥦&#39;,2.2,3.9,0.1)">
+      <div class="rie">🥦</div>
+      <div class="rii"><div class="rin">אספרגוס</div><div class="rim">ח:2.2ג' | פ:3.9ג' | ש:0.1ג' — 20 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פטריות&#39;,22,&#39;🍄&#39;,3.1,3.3,0.3)">
+      <div class="rie">🍄</div>
+      <div class="rii"><div class="rin">פטריות</div><div class="rim">ח:3.1ג' | פ:3.3ג' | ש:0.3ג' — 22 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בטטה אפויה&#39;,103,&#39;🍠&#39;,2.3,24,0.1)">
+      <div class="rie">🍠</div>
+      <div class="rii"><div class="rin">בטטה אפויה</div><div class="rim">ח:2.3ג' | פ:24ג' | ש:0.1ג' — 103 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תפוח&#39;,52,&#39;🍎&#39;,0.3,14,0.2)">
+      <div class="rie">🍎</div>
+      <div class="rii"><div class="rin">תפוח</div><div class="rim">ח:0.3ג' | פ:14ג' | ש:0.2ג' — 52 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בננה&#39;,89,&#39;🍌&#39;,1.1,23,0.3)">
+      <div class="rie">🍌</div>
+      <div class="rii"><div class="rin">בננה</div><div class="rim">ח:1.1ג' | פ:23ג' | ש:0.3ג' — 89 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תפוז&#39;,47,&#39;🍊&#39;,0.9,12,0.1)">
+      <div class="rie">🍊</div>
+      <div class="rii"><div class="rin">תפוז</div><div class="rim">ח:0.9ג' | פ:12ג' | ש:0.1ג' — 47 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אבטיח&#39;,30,&#39;🍉&#39;,0.6,7.6,0.2)">
+      <div class="rie">🍉</div>
+      <div class="rii"><div class="rin">אבטיח</div><div class="rim">ח:0.6ג' | פ:7.6ג' | ש:0.2ג' — 30 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ענבים&#39;,67,&#39;🍇&#39;,0.6,17,0.4)">
+      <div class="rie">🍇</div>
+      <div class="rii"><div class="rin">ענבים</div><div class="rim">ח:0.6ג' | פ:17ג' | ש:0.4ג' — 67 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תות שדה&#39;,33,&#39;🍓&#39;,0.7,8,0.3)">
+      <div class="rie">🍓</div>
+      <div class="rii"><div class="rin">תות שדה</div><div class="rim">ח:0.7ג' | פ:8ג' | ש:0.3ג' — 33 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אבוקדו&#39;,160,&#39;🥑&#39;,2,9,15)">
+      <div class="rie">🥑</div>
+      <div class="rii"><div class="rin">אבוקדו</div><div class="rim">ח:2ג' | פ:9ג' | ש:15ג' — 160 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מנגו&#39;,60,&#39;🥭&#39;,0.8,15,0.4)">
+      <div class="rie">🥭</div>
+      <div class="rii"><div class="rin">מנגו</div><div class="rim">ח:0.8ג' | פ:15ג' | ש:0.4ג' — 60 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אגס&#39;,57,&#39;🍐&#39;,0.4,15,0.1)">
+      <div class="rie">🍐</div>
+      <div class="rii"><div class="rin">אגס</div><div class="rim">ח:0.4ג' | פ:15ג' | ש:0.1ג' — 57 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קיווי&#39;,61,&#39;🥝&#39;,1.1,15,0.5)">
+      <div class="rie">🥝</div>
+      <div class="rii"><div class="rin">קיווי</div><div class="rim">ח:1.1ג' | פ:15ג' | ש:0.5ג' — 61 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אפרסק&#39;,39,&#39;🍑&#39;,0.9,10,0.3)">
+      <div class="rie">🍑</div>
+      <div class="rii"><div class="rin">אפרסק</div><div class="rim">ח:0.9ג' | פ:10ג' | ש:0.3ג' — 39 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;דובדבן&#39;,50,&#39;🍒&#39;,1,12,0.3)">
+      <div class="rie">🍒</div>
+      <div class="rii"><div class="rin">דובדבן</div><div class="rim">ח:1ג' | פ:12ג' | ש:0.3ג' — 50 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תמר מג\&#39;הול&#39;,277,&#39;🌴&#39;,1.8,75,0.2)">
+      <div class="rie">🌴</div>
+      <div class="rii"><div class="rin">תמר מג'הול</div><div class="rim">ח:1.8ג' | פ:75ג' | ש:0.2ג' — 277 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;צימוקים&#39;,299,&#39;🍇&#39;,3.1,79,0.5)">
+      <div class="rie">🍇</div>
+      <div class="rii"><div class="rin">צימוקים</div><div class="rim">ח:3.1ג' | פ:79ג' | ש:0.5ג' — 299 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חומוס מבושל&#39;,166,&#39;🫘&#39;,8,27,2.6)">
+      <div class="rie">🫘</div>
+      <div class="rii"><div class="rin">חומוס מבושל</div><div class="rim">ח:8ג' | פ:27ג' | ש:2.6ג' — 166 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;עדשים מבושלות&#39;,116,&#39;🫘&#39;,9,20,0.4)">
+      <div class="rie">🫘</div>
+      <div class="rii"><div class="rin">עדשים מבושלות</div><div class="rim">ח:9ג' | פ:20ג' | ש:0.4ג' — 116 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שעועית שחורה&#39;,132,&#39;🫘&#39;,8.9,24,0.5)">
+      <div class="rie">🫘</div>
+      <div class="rii"><div class="rin">שעועית שחורה</div><div class="rim">ח:8.9ג' | פ:24ג' | ש:0.5ג' — 132 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אפונה מבושלת&#39;,84,&#39;🫛&#39;,5.4,15,0.4)">
+      <div class="rie">🫛</div>
+      <div class="rii"><div class="rin">אפונה מבושלת</div><div class="rim">ח:5.4ג' | פ:15ג' | ש:0.4ג' — 84 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טופו&#39;,76,&#39;🧊&#39;,8,1.9,4.8)">
+      <div class="rie">🧊</div>
+      <div class="rii"><div class="rin">טופו</div><div class="rim">ח:8ג' | פ:1.9ג' | ש:4.8ג' — 76 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פול מבושל&#39;,110,&#39;🫘&#39;,7.6,20,0.4)">
+      <div class="rie">🫘</div>
+      <div class="rii"><div class="rin">פול מבושל</div><div class="rim">ח:7.6ג' | פ:20ג' | ש:0.4ג' — 110 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שקדים&#39;,579,&#39;🥜&#39;,21,22,50)">
+      <div class="rie">🥜</div>
+      <div class="rii"><div class="rin">שקדים</div><div class="rim">ח:21ג' | פ:22ג' | ש:50ג' — 579 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אגוזי מלך&#39;,654,&#39;🥜&#39;,15,14,65)">
+      <div class="rie">🥜</div>
+      <div class="rii"><div class="rin">אגוזי מלך</div><div class="rim">ח:15ג' | פ:14ג' | ש:65ג' — 654 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קשיו&#39;,553,&#39;🥜&#39;,18,30,44)">
+      <div class="rie">🥜</div>
+      <div class="rii"><div class="rin">קשיו</div><div class="rim">ח:18ג' | פ:30ג' | ש:44ג' — 553 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פיסטוק&#39;,562,&#39;🥜&#39;,20,28,45)">
+      <div class="rie">🥜</div>
+      <div class="rii"><div class="rin">פיסטוק</div><div class="rim">ח:20ג' | פ:28ג' | ש:45ג' — 562 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אגוזי פקאן&#39;,691,&#39;🥜&#39;,9,14,72)">
+      <div class="rie">🥜</div>
+      <div class="rii"><div class="rin">אגוזי פקאן</div><div class="rim">ח:9ג' | פ:14ג' | ש:72ג' — 691 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;זרעי חמניות&#39;,584,&#39;🌻&#39;,21,20,51)">
+      <div class="rie">🌻</div>
+      <div class="rii"><div class="rin">זרעי חמניות</div><div class="rim">ח:21ג' | פ:20ג' | ש:51ג' — 584 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;זרעי דלעת&#39;,559,&#39;🌿&#39;,30,11,49)">
+      <div class="rie">🌿</div>
+      <div class="rii"><div class="rin">זרעי דלעת</div><div class="rim">ח:30ג' | פ:11ג' | ש:49ג' — 559 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טחינה גולמית&#39;,595,&#39;🫙&#39;,17,21,54)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">טחינה גולמית</div><div class="rim">ח:17ג' | פ:21ג' | ש:54ג' — 595 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חמאת בוטנים&#39;,588,&#39;🥜&#39;,25,20,50)">
+      <div class="rie">🥜</div>
+      <div class="rii"><div class="rin">חמאת בוטנים</div><div class="rim">ח:25ג' | פ:20ג' | ש:50ג' — 588 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שמן זית&#39;,884,&#39;🫒&#39;,0,0,100)">
+      <div class="rie">🫒</div>
+      <div class="rii"><div class="rin">שמן זית</div><div class="rim">ח:0ג' | פ:0ג' | ש:100ג' — 884 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חמאה&#39;,717,&#39;🧈&#39;,0.9,0.1,81)">
+      <div class="rie">🧈</div>
+      <div class="rii"><div class="rin">חמאה</div><div class="rim">ח:0.9ג' | פ:0.1ג' | ש:81ג' — 717 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מיונז&#39;,680,&#39;🫙&#39;,1,0.6,75)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">מיונז</div><div class="rim">ח:1ג' | פ:0.6ג' | ש:75ג' — 680 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מיונז קל&#39;,340,&#39;🫙&#39;,0.9,9,34)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">מיונז קל</div><div class="rim">ח:0.9ג' | פ:9ג' | ש:34ג' — 340 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קטשופ&#39;,112,&#39;🍅&#39;,1.3,27,0.1)">
+      <div class="rie">🍅</div>
+      <div class="rii"><div class="rin">קטשופ</div><div class="rim">ח:1.3ג' | פ:27ג' | ש:0.1ג' — 112 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חרדל&#39;,66,&#39;🫙&#39;,4.4,5.8,3.3)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">חרדל</div><div class="rim">ח:4.4ג' | פ:5.8ג' | ש:3.3ג' — 66 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טחינה מוכנה&#39;,320,&#39;🫙&#39;,10,12,27)">
+      <div class="rie">🫙</div>
+      <div class="rii"><div class="rin">טחינה מוכנה</div><div class="rim">ח:10ג' | פ:12ג' | ש:27ג' — 320 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חומוס ממרח&#39;,166,&#39;🫘&#39;,8,14,10)">
+      <div class="rie">🫘</div>
+      <div class="rii"><div class="rin">חומוס ממרח</div><div class="rim">ח:8ג' | פ:14ג' | ש:10ג' — 166 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוורמה עוף&#39;,450,&#39;🌯&#39;,32,40,12)">
+      <div class="rie">🌯</div>
+      <div class="rii"><div class="rin">שוורמה עוף</div><div class="rim">ח:32ג' | פ:40ג' | ש:12ג' — 450 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוורמה בשר&#39;,520,&#39;🌯&#39;,28,38,22)">
+      <div class="rie">🌯</div>
+      <div class="rii"><div class="rin">שוורמה בשר</div><div class="rim">ח:28ג' | פ:38ג' | ש:22ג' — 520 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פלאפל (3 כדורים)&#39;,170,&#39;🧆&#39;,5,18,9)">
+      <div class="rie">🧆</div>
+      <div class="rii"><div class="rin">פלאפל (3 כדורים)</div><div class="rim">ח:5ג' | פ:18ג' | ש:9ג' — 170 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שקשוקה&#39;,320,&#39;🍳&#39;,18,12,22)">
+      <div class="rie">🍳</div>
+      <div class="rii"><div class="rin">שקשוקה</div><div class="rim">ח:18ג' | פ:12ג' | ש:22ג' — 320 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חביתה (2 ביצים)&#39;,185,&#39;🍳&#39;,13,1,14)">
+      <div class="rie">🍳</div>
+      <div class="rii"><div class="rin">חביתה (2 ביצים)</div><div class="rim">ח:13ג' | פ:1ג' | ש:14ג' — 185 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קציצות בשר&#39;,310,&#39;🥩&#39;,22,10,20)">
+      <div class="rie">🥩</div>
+      <div class="rii"><div class="rin">קציצות בשר</div><div class="rim">ח:22ג' | פ:10ג' | ש:20ג' — 310 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מרק עוף&#39;,45,&#39;🍲&#39;,4,4,1.5)">
+      <div class="rie">🍲</div>
+      <div class="rii"><div class="rin">מרק עוף</div><div class="rim">ח:4ג' | פ:4ג' | ש:1.5ג' — 45 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גפילטע פיש&#39;,80,&#39;🐟&#39;,10,4,2)">
+      <div class="rie">🐟</div>
+      <div class="rii"><div class="rin">גפילטע פיש</div><div class="rim">ח:10ג' | פ:4ג' | ש:2ג' — 80 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סביח&#39;,480,&#39;🫓&#39;,16,52,22)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">סביח</div><div class="rim">ח:16ג' | פ:52ג' | ש:22ג' — 480 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מלוואח&#39;,380,&#39;🫓&#39;,7,42,20)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">מלוואח</div><div class="rim">ח:7ג' | פ:42ג' | ש:20ג' — 380 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ג\&#39;חנון (פרוסה)&#39;,290,&#39;🫓&#39;,5,35,15)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">ג'חנון (פרוסה)</div><div class="rim">ח:5ג' | פ:35ג' | ש:15ג' — 290 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בורקס גבינה&#39;,310,&#39;🥐&#39;,8,30,18)">
+      <div class="rie">🥐</div>
+      <div class="rii"><div class="rin">בורקס גבינה</div><div class="rim">ח:8ג' | פ:30ג' | ש:18ג' — 310 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סמבוסק&#39;,280,&#39;🥟&#39;,7,28,16)">
+      <div class="rie">🥟</div>
+      <div class="rii"><div class="rin">סמבוסק</div><div class="rim">ח:7ג' | פ:28ג' | ש:16ג' — 280 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לחוח&#39;,180,&#39;🫓&#39;,6,34,2)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">לחוח</div><div class="rim">ח:6ג' | פ:34ג' | ש:2ג' — 180 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;המבורגר&#39;,540,&#39;🍔&#39;,28,40,26)">
+      <div class="rie">🍔</div>
+      <div class="rii"><div class="rin">המבורגר</div><div class="rim">ח:28ג' | פ:40ג' | ש:26ג' — 540 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;המבורגר כפול&#39;,780,&#39;🍔&#39;,42,44,38)">
+      <div class="rie">🍔</div>
+      <div class="rii"><div class="rin">המבורגר כפול</div><div class="rim">ח:42ג' | פ:44ג' | ש:38ג' — 780 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פיצה (פרוסה)&#39;,266,&#39;🍕&#39;,11,33,10)">
+      <div class="rie">🍕</div>
+      <div class="rii"><div class="rin">פיצה (פרוסה)</div><div class="rim">ח:11ג' | פ:33ג' | ש:10ג' — 266 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;צ\&#39;יפס (מנה)&#39;,365,&#39;🍟&#39;,4,48,17)">
+      <div class="rie">🍟</div>
+      <div class="rii"><div class="rin">צ'יפס (מנה)</div><div class="rim">ח:4ג' | פ:48ג' | ש:17ג' — 365 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;הוט-דוג&#39;,290,&#39;🌭&#39;,11,22,18)">
+      <div class="rie">🌭</div>
+      <div class="rii"><div class="rin">הוט-דוג</div><div class="rim">ח:11ג' | פ:22ג' | ש:18ג' — 290 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;נאגטס עוף (6)&#39;,280,&#39;🍗&#39;,16,16,16)">
+      <div class="rie">🍗</div>
+      <div class="rii"><div class="rin">נאגטס עוף (6)</div><div class="rim">ח:16ג' | פ:16ג' | ש:16ג' — 280 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בוריטו&#39;,490,&#39;🌯&#39;,22,55,18)">
+      <div class="rie">🌯</div>
+      <div class="rii"><div class="rin">בוריטו</div><div class="rim">ח:22ג' | פ:55ג' | ש:18ג' — 490 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קסדיה&#39;,420,&#39;🫓&#39;,18,38,20)">
+      <div class="rie">🫓</div>
+      <div class="rii"><div class="rin">קסדיה</div><div class="rim">ח:18ג' | פ:38ג' | ש:20ג' — 420 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סושי (8 יח\&#39;)&#39;,350,&#39;🍣&#39;,16,54,6)">
+      <div class="rie">🍣</div>
+      <div class="rii"><div class="rin">סושי (8 יח')</div><div class="rim">ח:16ג' | פ:54ג' | ש:6ג' — 350 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שאורמה ג\&#39;ומבו&#39;,750,&#39;🌯&#39;,45,65,25)">
+      <div class="rie">🌯</div>
+      <div class="rii"><div class="rin">שאורמה ג'ומבו</div><div class="rim">ח:45ג' | פ:65ג' | ש:25ג' — 750 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוקולד מריר&#39;,598,&#39;🍫&#39;,7,43,43)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">שוקולד מריר</div><div class="rim">ח:7ג' | פ:43ג' | ש:43ג' — 598 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוקולד חלב&#39;,535,&#39;🍫&#39;,8,59,30)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">שוקולד חלב</div><div class="rim">ח:8ג' | פ:59ג' | ש:30ג' — 535 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוקולד לבן&#39;,539,&#39;🍫&#39;,6,59,32)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">שוקולד לבן</div><div class="rim">ח:6ג' | פ:59ג' | ש:32ג' — 539 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קינדר בואנו&#39;,553,&#39;🍫&#39;,9,52,34)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">קינדר בואנו</div><div class="rim">ח:9ג' | פ:52ג' | ש:34ג' — 553 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קינדר שוקולד&#39;,550,&#39;🍫&#39;,9.5,57,31)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">קינדר שוקולד</div><div class="rim">ח:9.5ג' | פ:57ג' | ש:31ג' — 550 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קינדר קליק&#39;,548,&#39;🍫&#39;,8,53,33)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">קינדר קליק</div><div class="rim">ח:8ג' | פ:53ג' | ש:33ג' — 548 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קינדר מקסי&#39;,543,&#39;🍫&#39;,9,53,31)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">קינדר מקסי</div><div class="rim">ח:9ג' | פ:53ג' | ש:31ג' — 543 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קינדר ביץ\&#39;&#39;,545,&#39;🍫&#39;,9,55,32)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">קינדר ביץ'</div><div class="rim">ח:9ג' | פ:55ג' | ש:32ג' — 545 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מקופלת (100ג\&#39;)&#39;,530,&#39;🍫&#39;,7,57,30)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">מקופלת (100ג')</div><div class="rim">ח:7ג' | פ:57ג' | ש:30ג' — 530 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פרה מוזהבת&#39;,540,&#39;🍫&#39;,6,60,29)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">פרה מוזהבת</div><div class="rim">ח:6ג' | פ:60ג' | ש:29ג' — 540 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;טוויקס&#39;,498,&#39;🍫&#39;,4.9,65,23)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">טוויקס</div><div class="rim">ח:4.9ג' | פ:65ג' | ש:23ג' — 498 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סניקרס&#39;,488,&#39;🍫&#39;,8.1,60,24)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">סניקרס</div><div class="rim">ח:8.1ג' | פ:60ג' | ש:24ג' — 488 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קיטקט&#39;,518,&#39;🍫&#39;,6.3,62,26)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">קיטקט</div><div class="rim">ח:6.3ג' | פ:62ג' | ש:26ג' — 518 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מארס&#39;,449,&#39;🍫&#39;,4.5,70,17)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">מארס</div><div class="rim">ח:4.5ג' | פ:70ג' | ש:17ג' — 449 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אוראו (3 עוגיות)&#39;,160,&#39;🍪&#39;,1.5,23,7)">
+      <div class="rie">🍪</div>
+      <div class="rii"><div class="rin">אוראו (3 עוגיות)</div><div class="rim">ח:1.5ג' | פ:23ג' | ש:7ג' — 160 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;עוגיות שוקולד צ\&#39;יפ&#39;,480,&#39;🍪&#39;,5.5,64,22)">
+      <div class="rie">🍪</div>
+      <div class="rii"><div class="rin">עוגיות שוקולד צ'יפ</div><div class="rim">ח:5.5ג' | פ:64ג' | ש:22ג' — 480 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אלפחורס&#39;,450,&#39;🍪&#39;,5,63,19)">
+      <div class="rie">🍪</div>
+      <div class="rii"><div class="rin">אלפחורס</div><div class="rim">ח:5ג' | פ:63ג' | ש:19ג' — 450 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;במבה (שקית קטנה)&#39;,540,&#39;🍿&#39;,10,55,30)">
+      <div class="rie">🍿</div>
+      <div class="rii"><div class="rin">במבה (שקית קטנה)</div><div class="rim">ח:10ג' | פ:55ג' | ש:30ג' — 540 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ביסלי (שקית)&#39;,470,&#39;🍿&#39;,9,65,18)">
+      <div class="rie">🍿</div>
+      <div class="rii"><div class="rin">ביסלי (שקית)</div><div class="rim">ח:9ג' | פ:65ג' | ש:18ג' — 470 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פרינגלס (שקית קטנה)&#39;,536,&#39;🍿&#39;,5,55,33)">
+      <div class="rie">🍿</div>
+      <div class="rii"><div class="rin">פרינגלס (שקית קטנה)</div><div class="rim">ח:5ג' | פ:55ג' | ש:33ג' — 536 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;דורסל (שקית)&#39;,500,&#39;🍿&#39;,7,63,23)">
+      <div class="rie">🍿</div>
+      <div class="rii"><div class="rin">דורסל (שקית)</div><div class="rim">ח:7ג' | פ:63ג' | ש:23ג' — 500 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גלידה וניל כדור&#39;,200,&#39;🍦&#39;,3.5,24,10)">
+      <div class="rie">🍦</div>
+      <div class="rii"><div class="rin">גלידה וניל כדור</div><div class="rim">ח:3.5ג' | פ:24ג' | ש:10ג' — 200 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;גלידה שוקולד כדור&#39;,220,&#39;🍨&#39;,3.8,26,12)">
+      <div class="rie">🍨</div>
+      <div class="rii"><div class="rin">גלידה שוקולד כדור</div><div class="rim">ח:3.8ג' | פ:26ג' | ש:12ג' — 220 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ארטיק (בננה)&#39;,90,&#39;🍦&#39;,0.5,18,2)">
+      <div class="rie">🍦</div>
+      <div class="rii"><div class="rin">ארטיק (בננה)</div><div class="rim">ח:0.5ג' | פ:18ג' | ש:2ג' — 90 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בן אנד ג\&#39;ריס (100ג\&#39;)&#39;,270,&#39;🍨&#39;,4,30,15)">
+      <div class="rie">🍨</div>
+      <div class="rii"><div class="rin">בן אנד ג'ריס (100ג')</div><div class="rim">ח:4ג' | פ:30ג' | ש:15ג' — 270 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;עוגת שוקולד&#39;,367,&#39;🎂&#39;,5,50,17)">
+      <div class="rie">🎂</div>
+      <div class="rii"><div class="rin">עוגת שוקולד</div><div class="rim">ח:5ג' | פ:50ג' | ש:17ג' — 367 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;עוגת גבינה&#39;,320,&#39;🍰&#39;,6,26,22)">
+      <div class="rie">🍰</div>
+      <div class="rii"><div class="rin">עוגת גבינה</div><div class="rim">ח:6ג' | פ:26ג' | ש:22ג' — 320 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קרואסון&#39;,406,&#39;🥐&#39;,8.2,46,21)">
+      <div class="rie">🥐</div>
+      <div class="rii"><div class="rin">קרואסון</div><div class="rim">ח:8.2ג' | פ:46ג' | ש:21ג' — 406 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;דונאט&#39;,452,&#39;🍩&#39;,5,51,25)">
+      <div class="rie">🍩</div>
+      <div class="rii"><div class="rin">דונאט</div><div class="rim">ח:5ג' | פ:51ג' | ש:25ג' — 452 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לאף&#39;,300,&#39;🍭&#39;,0,75,0)">
+      <div class="rie">🍭</div>
+      <div class="rii"><div class="rin">לאף</div><div class="rim">ח:0ג' | פ:75ג' | ש:0ג' — 300 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;סוכריות (10 יח\&#39;)&#39;,150,&#39;🍬&#39;,0,38,0)">
+      <div class="rie">🍬</div>
+      <div class="rii"><div class="rin">סוכריות (10 יח')</div><div class="rim">ח:0ג' | פ:38ג' | ש:0ג' — 150 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חלבה&#39;,469,&#39;🍯&#39;,13,58,21)">
+      <div class="rie">🍯</div>
+      <div class="rii"><div class="rin">חלבה</div><div class="rim">ח:13ג' | פ:58ג' | ש:21ג' — 469 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חלבה שוקולד&#39;,490,&#39;🍯&#39;,12,60,23)">
+      <div class="rie">🍯</div>
+      <div class="rii"><div class="rin">חלבה שוקולד</div><div class="rim">ח:12ג' | פ:60ג' | ש:23ג' — 490 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;רוגל (1 יח\&#39;)&#39;,180,&#39;🥮&#39;,3,22,9)">
+      <div class="rie">🥮</div>
+      <div class="rii"><div class="rin">רוגל (1 יח')</div><div class="rim">ח:3ג' | פ:22ג' | ש:9ג' — 180 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בייגל&#39;,272,&#39;🥯&#39;,10,56,1.6)">
+      <div class="rie">🥯</div>
+      <div class="rii"><div class="rin">בייגל</div><div class="rim">ח:10ג' | פ:56ג' | ש:1.6ג' — 272 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מאפין שוקולד&#39;,390,&#39;🧁&#39;,5,52,18)">
+      <div class="rie">🧁</div>
+      <div class="rii"><div class="rin">מאפין שוקולד</div><div class="rim">ח:5ג' | פ:52ג' | ש:18ג' — 390 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בורקס תפוח אדמה&#39;,280,&#39;🥐&#39;,6,32,14)">
+      <div class="rie">🥐</div>
+      <div class="rii"><div class="rin">בורקס תפוח אדמה</div><div class="rim">ח:6ג' | פ:32ג' | ש:14ג' — 280 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קיש&#39;,330,&#39;🥧&#39;,10,24,22)">
+      <div class="rie">🥧</div>
+      <div class="rii"><div class="rin">קיש</div><div class="rim">ח:10ג' | פ:24ג' | ש:22ג' — 330 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;פשטידה&#39;,200,&#39;🥧&#39;,9,15,12)">
+      <div class="rie">🥧</div>
+      <div class="rii"><div class="rin">פשטידה</div><div class="rim">ח:9ג' | פ:15ג' | ש:12ג' — 200 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לחם בננה (פרוסה)&#39;,200,&#39;🍌&#39;,3,32,7)">
+      <div class="rie">🍌</div>
+      <div class="rii"><div class="rin">לחם בננה (פרוסה)</div><div class="rim">ח:3ג' | פ:32ג' | ש:7ג' — 200 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קפה שחור&#39;,2,&#39;☕&#39;,0.3,0,0)">
+      <div class="rie">☕</div>
+      <div class="rii"><div class="rin">קפה שחור</div><div class="rim">ח:0.3ג' | פ:0ג' | ש:0ג' — 2 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קפה עם חלב&#39;,50,&#39;☕&#39;,2.5,4,2)">
+      <div class="rie">☕</div>
+      <div class="rii"><div class="rin">קפה עם חלב</div><div class="rim">ח:2.5ג' | פ:4ג' | ש:2ג' — 50 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;לאטה&#39;,120,&#39;☕&#39;,6,12,5)">
+      <div class="rie">☕</div>
+      <div class="rii"><div class="rin">לאטה</div><div class="rim">ח:6ג' | פ:12ג' | ש:5ג' — 120 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קפוצ\&#39;ינו&#39;,80,&#39;☕&#39;,4.5,8,3)">
+      <div class="rie">☕</div>
+      <div class="rii"><div class="rin">קפוצ'ינו</div><div class="rim">ח:4.5ג' | פ:8ג' | ש:3ג' — 80 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קפה הפוך (שטוח)&#39;,140,&#39;☕&#39;,7,13,6)">
+      <div class="rie">☕</div>
+      <div class="rii"><div class="rin">קפה הפוך (שטוח)</div><div class="rim">ח:7ג' | פ:13ג' | ש:6ג' — 140 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;תה&#39;,2,&#39;🍵&#39;,0,0.5,0)">
+      <div class="rie">🍵</div>
+      <div class="rii"><div class="rin">תה</div><div class="rim">ח:0ג' | פ:0.5ג' | ש:0ג' — 2 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שוקו חם&#39;,160,&#39;🍫&#39;,4,28,4)">
+      <div class="rie">🍫</div>
+      <div class="rii"><div class="rin">שוקו חם</div><div class="rim">ח:4ג' | פ:28ג' | ש:4ג' — 160 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מיץ תפוזים&#39;,45,&#39;🍊&#39;,0.7,10,0.2)">
+      <div class="rie">🍊</div>
+      <div class="rii"><div class="rin">מיץ תפוזים</div><div class="rim">ח:0.7ג' | פ:10ג' | ש:0.2ג' — 45 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קולה&#39;,42,&#39;🥤&#39;,0,10.6,0)">
+      <div class="rie">🥤</div>
+      <div class="rii"><div class="rin">קולה</div><div class="rim">ח:0ג' | פ:10.6ג' | ש:0ג' — 42 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;קולה זירו&#39;,1,&#39;🥤&#39;,0,0.1,0)">
+      <div class="rie">🥤</div>
+      <div class="rii"><div class="rin">קולה זירו</div><div class="rim">ח:0ג' | פ:0.1ג' | ש:0ג' — 1 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;ספרייט&#39;,41,&#39;🥤&#39;,0,10.4,0)">
+      <div class="rie">🥤</div>
+      <div class="rii"><div class="rin">ספרייט</div><div class="rim">ח:0ג' | פ:10.4ג' | ש:0ג' — 41 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;אנרג\&#39;י דרינק (250מ" ל)',110,'⚡',1,27,0)"="">
+      <div class="rie">⚡</div>
+      <div class="rii"><div class="rin">אנרג'י דרינק (250מ"ל)</div><div class="rim">ח:1ג' | פ:27ג' | ש:0ג' — 110 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;בירה (330מ" ל)',153,'🍺',1.3,13,0)"="">
+      <div class="rie">🍺</div>
+      <div class="rii"><div class="rin">בירה (330מ"ל)</div><div class="rim">ח:1.3ג' | פ:13ג' | ש:0ג' — 153 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;יין אדום (125מ" ל)',106,'🍷',0.1,3.2,0)"="">
+      <div class="rie">🍷</div>
+      <div class="rii"><div class="rin">יין אדום (125מ"ל)</div><div class="rim">ח:0.1ג' | פ:3.2ג' | ש:0ג' — 106 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;וודקה (40מ" ל)',97,'🥃',0,0,0)"="">
+      <div class="rie">🥃</div>
+      <div class="rii"><div class="rin">וודקה (40מ"ל)</div><div class="rim">ח:0ג' | פ:0ג' | ש:0ג' — 97 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;מיץ תפוחים&#39;,46,&#39;🍎&#39;,0.1,11.4,0.1)">
+      <div class="rie">🍎</div>
+      <div class="rii"><div class="rin">מיץ תפוחים</div><div class="rim">ח:0.1ג' | פ:11.4ג' | ש:0.1ג' — 46 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;שייק פירות (250מ" ל)',150,'🥤',2,33,0.5)"="">
+      <div class="rie">🥤</div>
+      <div class="rii"><div class="rin">שייק פירות (250מ"ל)</div><div class="rim">ח:2ג' | פ:33ג' | ש:0.5ג' — 150 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>
+    <div class="ri" onclick="openPov(&#39;חלב שוקו&#39;,84,&#39;🥛&#39;,3.6,11,2.8)">
+      <div class="rie">🥛</div>
+      <div class="rii"><div class="rin">חלב שוקו</div><div class="rim">ח:3.6ג' | פ:11ג' | ש:2.8ג' — 84 קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div></div>
+      </div>
+      <div id="sres" style="display:none;"></div>
+    </div>
+
+    <!-- WEEK -->
+    <div class="screen" id="screen-week">
+      <div class="wchart">
+        <div class="wct">צריכה קלורית שבועית</div>
+        <div class="bars" id="brow"></div>
+        <div class="wleg">
+          <span><span class="ldot" style="background:var(--green)"></span>בגבול</span>
+          <span><span class="ldot" style="background:var(--red)"></span>חרגת</span>
+          <span style="margin-right:auto;" id="gleg">יעד: —</span>
+        </div>
+      </div>
+      <div class="wstats" id="wstats"></div>
+      <div class="sh"><span class="stitle">תובנות שבועיות</span></div>
+      <div id="wins"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="screen-profile">
+      <div id="profile-content"><div style="text-align:center;padding:30px 0;color:var(--gray);font-size:13px;">לחץ ⚙️ למעלה כדי להגדיר את הפרופיל שלך</div></div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="screen" id="screen-tips">
+      <div class="tip-hero"><div class="thi" id="tico">🔥</div><h2 id="ttitle">טיפים לירידה במשקל</h2><p id="tsub">מותאם אישית למטרה שלך</p></div>
+      <div class="nwrap">
+        <h4>📝 הערה אישית</h4>
+        <textarea class="nta" id="ntext" placeholder="כתוב כאן — מה אכלת, איך הרגשת, יעדים..."></textarea>
+        <button class="bam" onclick="addNote()">שמור הערה</button>
+      </div>
+      <div class="tstl" id="tgl">טיפים לירידה במשקל</div>
+      <div id="tlist"><div class="tip-i"><i class="ti ti-fire" style="color:var(--red)"></i><div><div class="tt">גירעון קלורי — המפתח</div><div class="tx">ירידה של 0.5 ק"ג בשבוע = גירעון ~500 קק"ל ביום. האפליקציה חישבה בשבילך.</div></div></div><div class="tip-i"><i class="ti ti-meat" style="color:var(--red)"></i><div><div class="tt">הגדל חלבון לשמירת שריר</div><div class="tx">בזמן ירידה, חלבון גבוה שומר על שריר. כוון ל-1.6-2ג' לכל ק"ג.</div></div></div><div class="tip-i"><i class="ti ti-clock" style="color:var(--amber)"></i><div><div class="tt">אכול לאט יותר</div><div class="tx">לוקח 20 דקות לגוף להרגיש שובע. הנח את הכלי ותפסיק לפני פוצץ.</div></div></div><div class="tip-i"><i class="ti ti-droplet" style="color:var(--blue)"></i><div><div class="tt">שתה לפני כל ארוחה</div><div class="tx">כוס מים לפני ארוחה — מפחית רעב ומוסיף תחושת מלאות.</div></div></div><div class="tip-i"><i class="ti ti-salad" style="color:var(--green)"></i><div><div class="tt">חצי הצלחת — ירקות</div><div class="tx">ירקות ממלאים, סיבים, מינרלים — כמעט אפס קלוריות.</div></div></div><div class="tip-i"><i class="ti ti-moon" style="color:var(--purple)"></i><div><div class="tt">הימנע מאכילה אחרי 21:00</div><div class="tx">אם רעב — קוטג' או ביצה קשה. לא קינדר.</div></div></div><div class="tip-i"><i class="ti ti-ban" style="color:var(--red)"></i><div><div class="tt">הימנע ממשקאות ממותקים</div><div class="tx">קולה = 140 קק"ל לבקבוק. קולה זירו = 0. זה ההבדל.</div></div></div></div>
+      <div class="hcard">
+        <h3>📱 הוסף למסך הבית (iPhone)</h3>
+        <div class="hstep"><div class="hnum">1</div><div class="htxt">פתח את הקובץ <strong>index.html</strong> ב-<strong>Safari</strong></div></div>
+        <div class="hstep"><div class="hnum">2</div><div class="htxt">לחץ <strong>⬆️</strong> בתחתית המסך</div></div>
+        <div class="hstep"><div class="hnum">3</div><div class="htxt">בחר <strong>"Add to Home Screen"</strong> ← לחץ Add</div></div>
+        <div style="font-size:9px;color:var(--purple);margin-top:5px;font-weight:700;">✓ נפתח כאפליקציה מלאה!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP OVERLAY -->
+<div class="sov open" id="sov">
+  <div class="sc">
+    <h2>🎯 פרופיל אישי</h2>
+    <p>נחשב את היעד הקלורי המדויק שלך</p>
+    <div class="slbl">שם (אופציונלי)</div>
+    <input type="text" class="sinp" id="sname" placeholder="השם שלך...">
+    <div class="slbl">מה המטרה שלך?</div>
+    <div class="sopts">
+      <div class="sopt active" onclick="selG(&#39;lose&#39;)" id="og-lose"><div class="soi">⬇️</div><div class="son">ירידה</div><div class="soc">במשקל</div></div>
+      <div class="sopt" onclick="selG(&#39;maintain&#39;)" id="og-maintain"><div class="soi">⚖️</div><div class="son">שמירה</div><div class="soc">על משקל</div></div>
+      <div class="sopt" onclick="selG(&#39;gain&#39;)" id="og-gain"><div class="soi">⬆️</div><div class="son">עלייה</div><div class="soc">במשקל</div></div>
+    </div>
+    <div class="slbl">משקל נוכחי (ק"ג)</div>
+    <input type="number" class="sinp" id="sw" placeholder="75">
+    <div class="slbl">משקל יעד (ק"ג)</div>
+    <input type="number" class="sinp" id="stw" placeholder="70">
+    <div class="slbl">גובה (ס"מ)</div>
+    <input type="number" class="sinp" id="sh" placeholder="175">
+    <div class="slbl">גיל</div>
+    <input type="number" class="sinp" id="sa" placeholder="28">
+    <div class="slbl">מגדר</div>
+    <select class="sinp" id="sg"><option value="male">זכר</option><option value="female">נקבה</option></select>
+    <div class="slbl">רמת פעילות גופנית</div>
+    <select class="sinp" id="sact">
+      <option value="1.2">לא פעיל (בעיקר יושב)</option>
+      <option value="1.375">קצת פעיל (1-3 פעמים בשבוע)</option>
+      <option value="1.55" selected="">פעיל בינוני (3-5 פעמים)</option>
+      <option value="1.725">פעיל מאוד (6-7 פעמים)</option>
+    </select>
+    <button class="bgr" onclick="saveSetup()">שמור פרופיל 🚀</button>
+  </div>
+</div>
+
+<!-- PORTION MODAL -->
+<div class="pov" id="pov" onclick="closePov(event)">
+  <div class="pbox">
+    <h3 id="pname">בחר מנה</h3>
+    <div class="psub" id="psub"></div>
+    <div class="pdisp" id="pdisp">0 קק"ל</div>
+    <div class="punit" id="punit">100 גרם</div>
+    <input type="range" min="25" max="800" value="100" step="25" id="pslide" oninput="updP(this.value)">
+    <div class="rlbl"><span>25ג'</span><span>800ג'</span></div>
+    <select class="ptsel" id="mtime">
+      <option value="בוקר">🌅 ארוחת בוקר</option>
+      <option value="צהריים" selected="">☀️ ארוחת צהריים</option>
+      <option value="ערב">🌙 ארוחת ערב</option>
+      <option value="נשנוש">🍎 נשנוש</option>
+    </select>
+    <div class="pbtns">
+      <button class="bcl" onclick="closePov()">ביטול</button>
+      <button class="bcf" onclick="confirmAdd()">+ הוסף</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MO=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const DY=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DS=["א'","ב'","ג'","ד'","ה'","ו'","ש'"];
+const BG=['#e8f5e9','#fff3e0','#e3f2fd','#f3e5f5','#e0f2f1','#fce4ec','#f1f8e9','#fbe9e7'];
+
+// ===== מאגר אוכל ענקי =====
+const FOODS=[
+// ביצים ומוצרי חלב
+{n:'ביצה',cal:78,e:'🥚',p:6,c:0.6,f:5,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'ביצה קשה',cal:78,e:'🥚',p:6.3,c:0.6,f:5.3,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'ביצה מטוגנת',cal:92,e:'🍳',p:6.3,c:0.4,f:7,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'חלב 3%',cal:61,e:'🥛',p:3.2,c:4.8,f:3.2,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'חלב 1%',cal:42,e:'🥛',p:3.4,c:4.9,f:1,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'יוגורט 3%',cal:61,e:'🫙',p:3.5,c:4.7,f:3,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'יוגורט 0%',cal:40,e:'🫙',p:4,c:5,f:0.2,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'יוגורט יווני',cal:97,e:'🫙',p:9,c:3.6,f:5,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'לבן 5%',cal:72,e:'🍶',p:4,c:5.5,f:3.6,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינה צהובה',cal:380,e:'🧀',p:23,c:1.3,f:31,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינה לבנה 5%',cal:100,e:'🧀',p:10,c:3,f:5,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינה לבנה 9%',cal:130,e:'🧀',p:9,c:3,f:9,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינת קוטג\'',cal:98,e:'🫙',p:11,c:3.4,f:4.3,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינה בולגרית',cal:260,e:'🧀',p:16,c:1,f:22,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינה מוצרלה',cal:280,e:'🧀',p:22,c:2.2,f:22,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'גבינת פטה',cal:264,e:'🧀',p:14,c:4,f:21,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'שמנת חמוצה',cal:193,e:'🥣',p:3.2,c:3.6,f:19,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'שמנת 38%',cal:345,e:'🥛',p:2.1,c:2.8,f:36,cat:'🥚 ביצים ומוצרי חלב'},
+{n:'ריקוטה',cal:174,e:'🧀',p:11,c:3,f:13,cat:'🥚 ביצים ומוצרי חלב'},
+// בשר ועוף
+{n:'חזה עוף',cal:165,e:'🍗',p:31,c:0,f:3.6,cat:'🍗 בשר ועוף'},
+{n:'שוק עוף',cal:215,e:'🍗',p:26,c:0,f:12,cat:'🍗 בשר ועוף'},
+{n:'כנף עוף',cal:203,e:'🍗',p:18,c:0,f:14,cat:'🍗 בשר ועוף'},
+{n:'פרגית',cal:180,e:'🍗',p:24,c:0,f:9,cat:'🍗 בשר ועוף'},
+{n:'כבד עוף',cal:172,e:'🍗',p:24,c:1,f:8,cat:'🍗 בשר ועוף'},
+{n:'שניצל עוף',cal:230,e:'🍗',p:20,c:12,f:11,cat:'🍗 בשר ועוף'},
+{n:'טחון בקר 15%',cal:250,e:'🥩',p:17,c:0,f:20,cat:'🍗 בשר ועוף'},
+{n:'טחון בקר 5%',cal:155,e:'🥩',p:22,c:0,f:7,cat:'🍗 בשר ועוף'},
+{n:'סטייק אנטריקוט',cal:271,e:'🥩',p:26,c:0,f:18,cat:'🍗 בשר ועוף'},
+{n:'סטייק פילה',cal:200,e:'🥩',p:28,c:0,f:9,cat:'🍗 בשר ועוף'},
+{n:'נקניקיות',cal:290,e:'🌭',p:12,c:3,f:26,cat:'🍗 בשר ועוף'},
+{n:'נקניק',cal:300,e:'🌭',p:11,c:2,f:28,cat:'🍗 בשר ועוף'},
+{n:'קבב (מנה)',cal:320,e:'🥩',p:22,c:5,f:24,cat:'🍗 בשר ועוף'},
+{n:'כבש טחון',cal:282,e:'🥩',p:17,c:0,f:23,cat:'🍗 בשר ועוף'},
+// דגים
+{n:'טונה בקופסה',cal:116,e:'🐟',p:26,c:0,f:1,cat:'🐟 דגים'},
+{n:'סלמון',cal:208,e:'🐠',p:20,c:0,f:13,cat:'🐟 דגים'},
+{n:'בס ים',cal:124,e:'🐟',p:24,c:0,f:2.5,cat:'🐟 דגים'},
+{n:'שרימפס',cal:99,e:'🦐',p:24,c:0.2,f:0.3,cat:'🐟 דגים'},
+{n:'סרדינים',cal:208,e:'🐟',p:25,c:0,f:11,cat:'🐟 דגים'},
+{n:'מקרל',cal:205,e:'🐠',p:19,c:0,f:14,cat:'🐟 דגים'},
+{n:'דניס',cal:105,e:'🐟',p:20,c:0,f:3,cat:'🐟 דגים'},
+{n:'קלמרי',cal:92,e:'🦑',p:16,c:3.1,f:1.4,cat:'🐟 דגים'},
+// פחמימות
+{n:'אורז לבן מבושל',cal:130,e:'🍚',p:2.7,c:28,f:0.3,cat:'🍞 פחמימות ולחם'},
+{n:'אורז מלא מבושל',cal:112,e:'🍚',p:2.6,c:23,f:0.9,cat:'🍞 פחמימות ולחם'},
+{n:'פסטה מבושלת',cal:158,e:'🍝',p:5.8,c:31,f:0.9,cat:'🍞 פחמימות ולחם'},
+{n:'לחם מחיטה מלאה',cal:247,e:'🍞',p:13,c:41,f:3.4,cat:'🍞 פחמימות ולחם'},
+{n:'לחם לבן',cal:265,e:'🍞',p:9,c:49,f:3.2,cat:'🍞 פחמימות ולחם'},
+{n:'פיתה',cal:270,e:'🫓',p:9,c:55,f:1.5,cat:'🍞 פחמימות ולחם'},
+{n:'לאפה',cal:290,e:'🫓',p:8,c:56,f:4,cat:'🍞 פחמימות ולחם'},
+{n:'לחמניה',cal:265,e:'🥖',p:9,c:49,f:3.5,cat:'🍞 פחמימות ולחם'},
+{n:'קוסקוס מבושל',cal:112,e:'🍲',p:3.8,c:23,f:0.2,cat:'🍞 פחמימות ולחם'},
+{n:'בולגור מבושל',cal:83,e:'🌾',p:3.1,c:18,f:0.2,cat:'🍞 פחמימות ולחם'},
+{n:'בטטה',cal:86,e:'🍠',p:1.6,c:20,f:0.1,cat:'🍞 פחמימות ולחם'},
+{n:'תפוח אדמה מבושל',cal:87,e:'🥔',p:1.9,c:20,f:0.1,cat:'🍞 פחמימות ולחם'},
+{n:'קינואה מבושלת',cal:120,e:'🌾',p:4.4,c:22,f:1.9,cat:'🍞 פחמימות ולחם'},
+{n:'שיבולת שועל',cal:389,e:'🌾',p:17,c:66,f:7,cat:'🍞 פחמימות ולחם'},
+{n:'גרנולה',cal:450,e:'🥣',p:10,c:63,f:18,cat:'🍞 פחמימות ולחם'},
+{n:'קורנפלקס',cal:357,e:'🥣',p:8,c:84,f:0.7,cat:'🍞 פחמימות ולחם'},
+// ירקות
+{n:'עגבנייה',cal:18,e:'🍅',p:0.9,c:3.9,f:0.2,cat:'🥦 ירקות'},
+{n:'מלפפון',cal:15,e:'🥒',p:0.7,c:3.6,f:0.1,cat:'🥦 ירקות'},
+{n:'גזר',cal:41,e:'🥕',p:0.9,c:10,f:0.2,cat:'🥦 ירקות'},
+{n:'פלפל אדום',cal:31,e:'🌶',p:1,c:6,f:0.3,cat:'🥦 ירקות'},
+{n:'פלפל ירוק',cal:20,e:'🫑',p:0.9,c:4.6,f:0.2,cat:'🥦 ירקות'},
+{n:'חסה',cal:15,e:'🥬',p:1.4,c:2.9,f:0.2,cat:'🥦 ירקות'},
+{n:'ברוקולי',cal:34,e:'🥦',p:2.8,c:7,f:0.4,cat:'🥦 ירקות'},
+{n:'כרובית',cal:25,e:'🥦',p:1.9,c:5,f:0.3,cat:'🥦 ירקות'},
+{n:'תרד',cal:23,e:'🥬',p:2.9,c:3.6,f:0.4,cat:'🥦 ירקות'},
+{n:'בצל',cal:40,e:'🧅',p:1.1,c:9,f:0.1,cat:'🥦 ירקות'},
+{n:'חציל',cal:25,e:'🍆',p:1,c:6,f:0.2,cat:'🥦 ירקות'},
+{n:'קישוא',cal:17,e:'🥒',p:1.2,c:3.1,f:0.3,cat:'🥦 ירקות'},
+{n:'תירס מבושל',cal:86,e:'🌽',p:3.3,c:19,f:1.4,cat:'🥦 ירקות'},
+{n:'כרוב',cal:25,e:'🥬',p:1.3,c:5.8,f:0.1,cat:'🥦 ירקות'},
+{n:'אספרגוס',cal:20,e:'🥦',p:2.2,c:3.9,f:0.1,cat:'🥦 ירקות'},
+{n:'פטריות',cal:22,e:'🍄',p:3.1,c:3.3,f:0.3,cat:'🥦 ירקות'},
+{n:'בטטה אפויה',cal:103,e:'🍠',p:2.3,c:24,f:0.1,cat:'🥦 ירקות'},
+// פירות
+{n:'תפוח',cal:52,e:'🍎',p:0.3,c:14,f:0.2,cat:'🍎 פירות'},
+{n:'בננה',cal:89,e:'🍌',p:1.1,c:23,f:0.3,cat:'🍎 פירות'},
+{n:'תפוז',cal:47,e:'🍊',p:0.9,c:12,f:0.1,cat:'🍎 פירות'},
+{n:'אבטיח',cal:30,e:'🍉',p:0.6,c:7.6,f:0.2,cat:'🍎 פירות'},
+{n:'ענבים',cal:67,e:'🍇',p:0.6,c:17,f:0.4,cat:'🍎 פירות'},
+{n:'תות שדה',cal:33,e:'🍓',p:0.7,c:8,f:0.3,cat:'🍎 פירות'},
+{n:'אבוקדו',cal:160,e:'🥑',p:2,c:9,f:15,cat:'🍎 פירות'},
+{n:'מנגו',cal:60,e:'🥭',p:0.8,c:15,f:0.4,cat:'🍎 פירות'},
+{n:'אגס',cal:57,e:'🍐',p:0.4,c:15,f:0.1,cat:'🍎 פירות'},
+{n:'קיווי',cal:61,e:'🥝',p:1.1,c:15,f:0.5,cat:'🍎 פירות'},
+{n:'אפרסק',cal:39,e:'🍑',p:0.9,c:10,f:0.3,cat:'🍎 פירות'},
+{n:'דובדבן',cal:50,e:'🍒',p:1,c:12,f:0.3,cat:'🍎 פירות'},
+{n:'תמר מג\'הול',cal:277,e:'🌴',p:1.8,c:75,f:0.2,cat:'🍎 פירות'},
+{n:'צימוקים',cal:299,e:'🍇',p:3.1,c:79,f:0.5,cat:'🍎 פירות'},
+// קטניות
+{n:'חומוס מבושל',cal:166,e:'🫘',p:8,c:27,f:2.6,cat:'🫘 קטניות'},
+{n:'עדשים מבושלות',cal:116,e:'🫘',p:9,c:20,f:0.4,cat:'🫘 קטניות'},
+{n:'שעועית שחורה',cal:132,e:'🫘',p:8.9,c:24,f:0.5,cat:'🫘 קטניות'},
+{n:'אפונה מבושלת',cal:84,e:'🫛',p:5.4,c:15,f:0.4,cat:'🫘 קטניות'},
+{n:'טופו',cal:76,e:'🧊',p:8,c:1.9,f:4.8,cat:'🫘 קטניות'},
+{n:'פול מבושל',cal:110,e:'🫘',p:7.6,c:20,f:0.4,cat:'🫘 קטניות'},
+// אגוזים
+{n:'שקדים',cal:579,e:'🥜',p:21,c:22,f:50,cat:'🥜 אגוזים וזרעים'},
+{n:'אגוזי מלך',cal:654,e:'🥜',p:15,c:14,f:65,cat:'🥜 אגוזים וזרעים'},
+{n:'קשיו',cal:553,e:'🥜',p:18,c:30,f:44,cat:'🥜 אגוזים וזרעים'},
+{n:'פיסטוק',cal:562,e:'🥜',p:20,c:28,f:45,cat:'🥜 אגוזים וזרעים'},
+{n:'אגוזי פקאן',cal:691,e:'🥜',p:9,c:14,f:72,cat:'🥜 אגוזים וזרעים'},
+{n:'זרעי חמניות',cal:584,e:'🌻',p:21,c:20,f:51,cat:'🥜 אגוזים וזרעים'},
+{n:'זרעי דלעת',cal:559,e:'🌿',p:30,c:11,f:49,cat:'🥜 אגוזים וזרעים'},
+{n:'טחינה גולמית',cal:595,e:'🫙',p:17,c:21,f:54,cat:'🥜 אגוזים וזרעים'},
+{n:'חמאת בוטנים',cal:588,e:'🥜',p:25,c:20,f:50,cat:'🥜 אגוזים וזרעים'},
+// שמנים
+{n:'שמן זית',cal:884,e:'🫒',p:0,c:0,f:100,cat:'🫒 שמנים ורטבים'},
+{n:'חמאה',cal:717,e:'🧈',p:0.9,c:0.1,f:81,cat:'🫒 שמנים ורטבים'},
+{n:'מיונז',cal:680,e:'🫙',p:1,c:0.6,f:75,cat:'🫒 שמנים ורטבים'},
+{n:'מיונז קל',cal:340,e:'🫙',p:0.9,c:9,f:34,cat:'🫒 שמנים ורטבים'},
+{n:'קטשופ',cal:112,e:'🍅',p:1.3,c:27,f:0.1,cat:'🫒 שמנים ורטבים'},
+{n:'חרדל',cal:66,e:'🫙',p:4.4,c:5.8,f:3.3,cat:'🫒 שמנים ורטבים'},
+{n:'טחינה מוכנה',cal:320,e:'🫙',p:10,c:12,f:27,cat:'🫒 שמנים ורטבים'},
+{n:'חומוס ממרח',cal:166,e:'🫘',p:8,c:14,f:10,cat:'🫒 שמנים ורטבים'},
+// אוכל ישראלי
+{n:'שוורמה עוף',cal:450,e:'🌯',p:32,c:40,f:12,cat:'🇮🇱 אוכל ישראלי'},
+{n:'שוורמה בשר',cal:520,e:'🌯',p:28,c:38,f:22,cat:'🇮🇱 אוכל ישראלי'},
+{n:'פלאפל (3 כדורים)',cal:170,e:'🧆',p:5,c:18,f:9,cat:'🇮🇱 אוכל ישראלי'},
+{n:'שקשוקה',cal:320,e:'🍳',p:18,c:12,f:22,cat:'🇮🇱 אוכל ישראלי'},
+{n:'חביתה (2 ביצים)',cal:185,e:'🍳',p:13,c:1,f:14,cat:'🇮🇱 אוכל ישראלי'},
+{n:'קציצות בשר',cal:310,e:'🥩',p:22,c:10,f:20,cat:'🇮🇱 אוכל ישראלי'},
+{n:'מרק עוף',cal:45,e:'🍲',p:4,c:4,f:1.5,cat:'🇮🇱 אוכל ישראלי'},
+{n:'גפילטע פיש',cal:80,e:'🐟',p:10,c:4,f:2,cat:'🇮🇱 אוכל ישראלי'},
+{n:'סביח',cal:480,e:'🫓',p:16,c:52,f:22,cat:'🇮🇱 אוכל ישראלי'},
+{n:'מלוואח',cal:380,e:'🫓',p:7,c:42,f:20,cat:'🇮🇱 אוכל ישראלי'},
+{n:'ג\'חנון (פרוסה)',cal:290,e:'🫓',p:5,c:35,f:15,cat:'🇮🇱 אוכל ישראלי'},
+{n:'בורקס גבינה',cal:310,e:'🥐',p:8,c:30,f:18,cat:'🇮🇱 אוכל ישראלי'},
+{n:'סמבוסק',cal:280,e:'🥟',p:7,c:28,f:16,cat:'🇮🇱 אוכל ישראלי'},
+{n:'לחוח',cal:180,e:'🫓',p:6,c:34,f:2,cat:'🇮🇱 אוכל ישראלי'},
+// פסט פוד
+{n:'המבורגר',cal:540,e:'🍔',p:28,c:40,f:26,cat:'🍔 פסט פוד'},
+{n:'המבורגר כפול',cal:780,e:'🍔',p:42,c:44,f:38,cat:'🍔 פסט פוד'},
+{n:'פיצה (פרוסה)',cal:266,e:'🍕',p:11,c:33,f:10,cat:'🍔 פסט פוד'},
+{n:'צ\'יפס (מנה)',cal:365,e:'🍟',p:4,c:48,f:17,cat:'🍔 פסט פוד'},
+{n:'הוט-דוג',cal:290,e:'🌭',p:11,c:22,f:18,cat:'🍔 פסט פוד'},
+{n:'נאגטס עוף (6)',cal:280,e:'🍗',p:16,c:16,f:16,cat:'🍔 פסט פוד'},
+{n:'בוריטו',cal:490,e:'🌯',p:22,c:55,f:18,cat:'🍔 פסט פוד'},
+{n:'קסדיה',cal:420,e:'🫓',p:18,c:38,f:20,cat:'🍔 פסט פוד'},
+{n:'סושי (8 יח\')',cal:350,e:'🍣',p:16,c:54,f:6,cat:'🍔 פסט פוד'},
+{n:'שאורמה ג\'ומבו',cal:750,e:'🌯',p:45,c:65,f:25,cat:'🍔 פסט פוד'},
+// ממתקים וחטיפים
+{n:'שוקולד מריר',cal:598,e:'🍫',p:7,c:43,f:43,cat:'🍫 ממתקים וחטיפים'},
+{n:'שוקולד חלב',cal:535,e:'🍫',p:8,c:59,f:30,cat:'🍫 ממתקים וחטיפים'},
+{n:'שוקולד לבן',cal:539,e:'🍫',p:6,c:59,f:32,cat:'🍫 ממתקים וחטיפים'},
+{n:'קינדר בואנו',cal:553,e:'🍫',p:9,c:52,f:34,cat:'🍫 ממתקים וחטיפים'},
+{n:'קינדר שוקולד',cal:550,e:'🍫',p:9.5,c:57,f:31,cat:'🍫 ממתקים וחטיפים'},
+{n:'קינדר קליק',cal:548,e:'🍫',p:8,c:53,f:33,cat:'🍫 ממתקים וחטיפים'},
+{n:'קינדר מקסי',cal:543,e:'🍫',p:9,c:53,f:31,cat:'🍫 ממתקים וחטיפים'},
+{n:'קינדר ביץ\'',cal:545,e:'🍫',p:9,c:55,f:32,cat:'🍫 ממתקים וחטיפים'},
+{n:'מקופלת (100ג\')',cal:530,e:'🍫',p:7,c:57,f:30,cat:'🍫 ממתקים וחטיפים'},
+{n:'פרה מוזהבת',cal:540,e:'🍫',p:6,c:60,f:29,cat:'🍫 ממתקים וחטיפים'},
+{n:'טוויקס',cal:498,e:'🍫',p:4.9,c:65,f:23,cat:'🍫 ממתקים וחטיפים'},
+{n:'סניקרס',cal:488,e:'🍫',p:8.1,c:60,f:24,cat:'🍫 ממתקים וחטיפים'},
+{n:'קיטקט',cal:518,e:'🍫',p:6.3,c:62,f:26,cat:'🍫 ממתקים וחטיפים'},
+{n:'מארס',cal:449,e:'🍫',p:4.5,c:70,f:17,cat:'🍫 ממתקים וחטיפים'},
+{n:'אוראו (3 עוגיות)',cal:160,e:'🍪',p:1.5,c:23,f:7,cat:'🍫 ממתקים וחטיפים'},
+{n:'עוגיות שוקולד צ\'יפ',cal:480,e:'🍪',p:5.5,c:64,f:22,cat:'🍫 ממתקים וחטיפים'},
+{n:'אלפחורס',cal:450,e:'🍪',p:5,c:63,f:19,cat:'🍫 ממתקים וחטיפים'},
+{n:'במבה (שקית קטנה)',cal:540,e:'🍿',p:10,c:55,f:30,cat:'🍫 ממתקים וחטיפים'},
+{n:'ביסלי (שקית)',cal:470,e:'🍿',p:9,c:65,f:18,cat:'🍫 ממתקים וחטיפים'},
+{n:'פרינגלס (שקית קטנה)',cal:536,e:'🍿',p:5,c:55,f:33,cat:'🍫 ממתקים וחטיפים'},
+{n:'דורסל (שקית)',cal:500,e:'🍿',p:7,c:63,f:23,cat:'🍫 ממתקים וחטיפים'},
+{n:'גלידה וניל כדור',cal:200,e:'🍦',p:3.5,c:24,f:10,cat:'🍫 ממתקים וחטיפים'},
+{n:'גלידה שוקולד כדור',cal:220,e:'🍨',p:3.8,c:26,f:12,cat:'🍫 ממתקים וחטיפים'},
+{n:'ארטיק (בננה)',cal:90,e:'🍦',p:0.5,c:18,f:2,cat:'🍫 ממתקים וחטיפים'},
+{n:'בן אנד ג\'ריס (100ג\')',cal:270,e:'🍨',p:4,c:30,f:15,cat:'🍫 ממתקים וחטיפים'},
+{n:'עוגת שוקולד',cal:367,e:'🎂',p:5,c:50,f:17,cat:'🍫 ממתקים וחטיפים'},
+{n:'עוגת גבינה',cal:320,e:'🍰',p:6,c:26,f:22,cat:'🍫 ממתקים וחטיפים'},
+{n:'קרואסון',cal:406,e:'🥐',p:8.2,c:46,f:21,cat:'🍫 ממתקים וחטיפים'},
+{n:'דונאט',cal:452,e:'🍩',p:5,c:51,f:25,cat:'🍫 ממתקים וחטיפים'},
+{n:'לאף',cal:300,e:'🍭',p:0,c:75,f:0,cat:'🍫 ממתקים וחטיפים'},
+{n:'סוכריות (10 יח\')',cal:150,e:'🍬',p:0,c:38,f:0,cat:'🍫 ממתקים וחטיפים'},
+{n:'חלבה',cal:469,e:'🍯',p:13,c:58,f:21,cat:'🍫 ממתקים וחטיפים'},
+{n:'חלבה שוקולד',cal:490,e:'🍯',p:12,c:60,f:23,cat:'🍫 ממתקים וחטיפים'},
+{n:'רוגל (1 יח\')',cal:180,e:'🥮',p:3,c:22,f:9,cat:'🍫 ממתקים וחטיפים'},
+// מאפים
+{n:'בייגל',cal:272,e:'🥯',p:10,c:56,f:1.6,cat:'🥐 מאפים'},
+{n:'מאפין שוקולד',cal:390,e:'🧁',p:5,c:52,f:18,cat:'🥐 מאפים'},
+{n:'בורקס תפוח אדמה',cal:280,e:'🥐',p:6,c:32,f:14,cat:'🥐 מאפים'},
+{n:'קיש',cal:330,e:'🥧',p:10,c:24,f:22,cat:'🥐 מאפים'},
+{n:'פשטידה',cal:200,e:'🥧',p:9,c:15,f:12,cat:'🥐 מאפים'},
+{n:'לחם בננה (פרוסה)',cal:200,e:'🍌',p:3,c:32,f:7,cat:'🥐 מאפים'},
+// משקאות
+{n:'קפה שחור',cal:2,e:'☕',p:0.3,c:0,f:0,cat:'☕ משקאות'},
+{n:'קפה עם חלב',cal:50,e:'☕',p:2.5,c:4,f:2,cat:'☕ משקאות'},
+{n:'לאטה',cal:120,e:'☕',p:6,c:12,f:5,cat:'☕ משקאות'},
+{n:'קפוצ\'ינו',cal:80,e:'☕',p:4.5,c:8,f:3,cat:'☕ משקאות'},
+{n:'קפה הפוך (שטוח)',cal:140,e:'☕',p:7,c:13,f:6,cat:'☕ משקאות'},
+{n:'תה',cal:2,e:'🍵',p:0,c:0.5,f:0,cat:'☕ משקאות'},
+{n:'שוקו חם',cal:160,e:'🍫',p:4,c:28,f:4,cat:'☕ משקאות'},
+{n:'מיץ תפוזים',cal:45,e:'🍊',p:0.7,c:10,f:0.2,cat:'☕ משקאות'},
+{n:'קולה',cal:42,e:'🥤',p:0,c:10.6,f:0,cat:'☕ משקאות'},
+{n:'קולה זירו',cal:1,e:'🥤',p:0,c:0.1,f:0,cat:'☕ משקאות'},
+{n:'ספרייט',cal:41,e:'🥤',p:0,c:10.4,f:0,cat:'☕ משקאות'},
+{n:'אנרג\'י דרינק (250מ"ל)',cal:110,e:'⚡',p:1,c:27,f:0,cat:'☕ משקאות'},
+{n:'בירה (330מ"ל)',cal:153,e:'🍺',p:1.3,c:13,f:0,cat:'☕ משקאות'},
+{n:'יין אדום (125מ"ל)',cal:106,e:'🍷',p:0.1,c:3.2,f:0,cat:'☕ משקאות'},
+{n:'וודקה (40מ"ל)',cal:97,e:'🥃',p:0,c:0,f:0,cat:'☕ משקאות'},
+{n:'מיץ תפוחים',cal:46,e:'🍎',p:0.1,c:11.4,f:0.1,cat:'☕ משקאות'},
+{n:'שייק פירות (250מ"ל)',cal:150,e:'🥤',p:2,c:33,f:0.5,cat:'☕ משקאות'},
+{n:'חלב שוקו',cal:84,e:'🥛',p:3.6,c:11,f:2.8,cat:'☕ משקאות'},
+];
+
+// ==== CATEGORIES ====
+const CATS=[...new Set(FOODS.map(f=>f.cat))];
+let activeCat='all';
+
+// ==== STATE ====
+let sets=JSON.parse(localStorage.getItem('nt2_s')||'null');
+let meals=JSON.parse(localStorage.getItem('nt2_m')||'[]');
+let wdat=JSON.parse(localStorage.getItem('nt2_w')||'null');
+let notes=JSON.parse(localStorage.getItem('nt2_n')||'[]');
+let cf=null; let bgi=0; let gt='lose';
+
+function getGoal(){return sets?sets.goal:2000;}
+
+function calcGoal(w,h,a,g,act,t){
+  let bmr=g==='male'?10*w+6.25*h-5*a+5:10*w+6.25*h-5*a-161;
+  let tdee=Math.round(bmr*act);
+  if(t==='lose')return Math.max(tdee-500,1200);
+  if(t==='gain')return tdee+300;
+  return tdee;
+}
+
+function openSetup(){
+  document.getElementById('sov').classList.add('open');
+  if(sets){
+    document.getElementById('sname').value=sets.name||'';
+    document.getElementById('sw').value=sets.weight||'';
+    document.getElementById('stw').value=sets.targetWeight||'';
+    document.getElementById('sh').value=sets.height||'';
+    document.getElementById('sa').value=sets.age||'';
+    document.getElementById('sg').value=sets.gender||'male';
+    document.getElementById('sact').value=sets.activity||1.55;
+    gt=sets.goalType||'lose';
+    document.querySelectorAll('.sopt').forEach(o=>o.classList.remove('active'));
+    document.getElementById('og-'+gt).classList.add('active');
+  }
+}
+
+function selG(t){
+  gt=t;
+  document.querySelectorAll('.sopt').forEach(o=>o.classList.remove('active'));
+  document.getElementById('og-'+t).classList.add('active');
+}
+
+function saveSetup(){
+  const w=parseFloat(document.getElementById('sw').value)||70;
+  const tw=parseFloat(document.getElementById('stw').value)||w;
+  const h=parseFloat(document.getElementById('sh').value)||170;
+  const a=parseFloat(document.getElementById('sa').value)||30;
+  const g=document.getElementById('sg').value;
+  const act=parseFloat(document.getElementById('sact').value);
+  const nm=document.getElementById('sname').value.trim();
+  const goal=calcGoal(w,h,a,g,act,gt);
+  sets={name:nm,weight:w,targetWeight:tw,height:h,age:a,gender:g,activity:act,goalType:gt,goal};
+  localStorage.setItem('nt2_s',JSON.stringify(sets));
+  document.getElementById('sov').classList.remove('open');
+  updateBadge();
+  renderTips();renderToday();renderProfile();
+  showToast('פרופיל עודכן! יעד: '+goal+' קק"ל ✓');
+}
+
+function updateBadge(){
+  if(!sets)return;
+  document.getElementById('gbadge').textContent=(sets.name?sets.name+' — ':'')+sets.goal+' קק"ל ⚙️';
+  document.getElementById('gleg').textContent='יעד: '+sets.goal.toLocaleString('he-IL');
+}
+
+function initData(){
+  const today=new Date().toDateString();
+  if(!wdat||wdat.date!==today){
+    const prev=wdat?[...(wdat.history||[]),{date:wdat.date,cal:wdat.todayCal}]:[];
+    wdat={date:today,todayCal:0,history:prev.slice(-6)};
+    meals=[];
+    localStorage.setItem('nt2_m','[]');
+  }
+}
+
+function saveAll(){
+  localStorage.setItem('nt2_m',JSON.stringify(meals));
+  wdat.todayCal=meals.reduce((s,m)=>s+m.cal,0);
+  localStorage.setItem('nt2_w',JSON.stringify(wdat));
+  localStorage.setItem('nt2_n',JSON.stringify(notes));
+}
+
+function sw(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['today','add','week','profile','tips'][i]===id));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  if(id==='week')renderWeek();
+  if(id==='today')renderToday();
+  if(id==='tips')renderTips();
+  if(id==='profile')renderProfile();
+  if(id==='add'){renderCatTabs();renderFoodList();}
+}
+
+function renderToday(){
+  const goal=getGoal();
+  const total=meals.reduce((s,m)=>s+m.cal,0);
+  const prot=meals.reduce((s,m)=>s+(m.p||0),0);
+  const carb=meals.reduce((s,m)=>s+(m.c||0),0);
+  const fat=meals.reduce((s,m)=>s+(m.f||0),0);
+  document.getElementById('rnum').textContent=total.toLocaleString('he-IL');
+  const pct=Math.min(total/goal,1);
+  const circ=2*Math.PI*34;
+  document.getElementById('rarc').style.strokeDashoffset=circ-(circ*pct);
+  document.getElementById('rarc').style.stroke=total>goal?'#d32f2f':'#2e7d32';
+  const rem=goal-total;
+  document.getElementById('crem').textContent=rem>0?`נותרו ${rem.toLocaleString('he-IL')} קק"ל`:`חרגת ב-${Math.abs(rem).toLocaleString('he-IL')} קק"ל`;
+  document.getElementById('cgl').textContent='יעד: '+goal.toLocaleString('he-IL')+' קק"ל';
+  const st=document.getElementById('cst');
+  if(!sets){st.textContent='הגדר יעד ⚙️';st.style.color='var(--blue)';}
+  else if(total===0){st.textContent='בוקר טוב! התחל לאכול 🍽️';st.style.color='var(--g2)';}
+  else if(total<goal*0.5){st.textContent='💪 תמשיך כך!';st.style.color='var(--blue)';}
+  else if(total<goal*0.85){st.textContent='✓ אתה בכיוון הנכון!';st.style.color='var(--g2)';}
+  else if(total<=goal){st.textContent='⚠️ כמעט הגעת ליעד!';st.style.color='var(--amber)';}
+  else{st.textContent='🔴 חרגת מהיעד';st.style.color='var(--red)';}
+  document.getElementById('mp').innerHTML=`${Math.round(prot)}<span style="font-size:9px">ג'</span>`;
+  document.getElementById('mc2').innerHTML=`${Math.round(carb)}<span style="font-size:9px">ג'</span>`;
+  document.getElementById('mf2').innerHTML=`${Math.round(fat)}<span style="font-size:9px">ג'</span>`;
+  document.getElementById('mfp').style.width=Math.min(prot/120*100,100)+'%';
+  document.getElementById('mfc').style.width=Math.min(carb/250*100,100)+'%';
+  document.getElementById('mff').style.width=Math.min(fat/70*100,100)+'%';
+  const list=document.getElementById('mlist');
+  list.innerHTML=meals.length?meals.map((m,i)=>`
+    <div class="meal-row">
+      <div class="micon" style="background:${m.bg}">${m.emoji}</div>
+      <div class="minfo"><div class="mname">${m.name}</div><div class="mdet">${m.grams}ג' • ${m.time} • ח:${(m.p||0).toFixed(1)}ג'</div></div>
+      <div style="display:flex;align-items:center;gap:2px"><div class="mcal">${m.cal} קק"ל</div><button class="delbtn" onclick="delMeal(${i})"><i class="ti ti-trash"></i></button></div>
+    </div>`).join('')
+  :'<div style="text-align:center;padding:16px 0;color:var(--gray);font-size:12px;">עדיין לא הוספת ארוחות 🍽️</div>';
+  const ns=document.getElementById('nsec');
+  if(notes.length){ns.style.display='block';document.getElementById('nlist').innerHTML=notes.map((n,i)=>`<div class="note-row">${n}<button style="background:none;border:none;color:var(--ad);cursor:pointer;font-size:12px;" onclick="delNote(${i})"><i class="ti ti-x"></i></button></div>`).join('');}
+  else ns.style.display='none';
+}
+
+function renderCatTabs(){
+  const ct=document.getElementById('cattabs');
+  ct.innerHTML=`<div class="cat-tab ${activeCat==='all'?'active':''}" onclick="setCat('all')">🌟 הכל</div>`+
+    CATS.map(c=>`<div class="cat-tab ${activeCat===c?'active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${c}</div>`).join('');
+}
+
+function setCat(c){
+  activeCat=c;
+  renderCatTabs();
+  renderFoodList();
+  document.getElementById('catlabel').textContent=c==='all'?'⚡ כל המזונות ('+FOODS.length+')':c+' ('+FOODS.filter(f=>f.cat===c).length+')';
+}
+
+function renderFoodList(){
+  const foods=activeCat==='all'?FOODS:FOODS.filter(f=>f.cat===activeCat);
+  document.getElementById('foodlist').innerHTML=foods.map(f=>`
+    <div class="ri" onclick="openPov('${f.n.replace(/'/g,"\\'")}',${f.cal},'${f.e}',${f.p},${f.c},${f.f})">
+      <div class="rie">${f.e}</div>
+      <div class="rii"><div class="rin">${f.n}</div><div class="rim">ח:${f.p}ג' | פ:${f.c}ג' | ש:${f.f}ג' — ${f.cal} קק"ל/100ג'</div></div>
+      <button class="radd">הוסף</button>
+    </div>`).join('');
+}
+
+function doSearch(val){
+  const ac=document.getElementById('acont');
+  const sr=document.getElementById('sres');
+  if(!val.trim()){ac.style.display='';sr.style.display='none';return;}
+  ac.style.display='none';sr.style.display='block';
+  const hits=FOODS.filter(f=>f.n.includes(val)||f.cat.includes(val));
+  sr.innerHTML=hits.length?hits.map(f=>`
+    <div class="ri" onclick="openPov('${f.n.replace(/'/g,"\\'")}',${f.cal},'${f.e}',${f.p},${f.c},${f.f})">
+      <div class="rie">${f.e}</div>
+      <div class="rii"><div class="rin">${f.n} <span style="font-size:9px;color:var(--gray);background:var(--brd);padding:1px 4px;border-radius:3px;">${f.cat}</span></div>
+      <div class="rim">ח:${f.p}ג' | פ:${f.c}ג' | ש:${f.f}ג' — ${f.cal} קק"ל</div></div>
+      <button class="radd">הוסף</button>
+    </div>`).join('')
+  :'<div class="no-res">לא נמצא 🤷<br><small>הוסף ידנית למעלה</small></div>';
+}
+
+function addCF(){
+  const name=document.getElementById('cfn').value.trim();
+  const cal=parseInt(document.getElementById('cfc2').value)||0;
+  const p=parseFloat(document.getElementById('cfp2').value)||0;
+  const c=parseFloat(document.getElementById('cfc3').value)||0;
+  if(!name||!cal){showToast('נא למלא שם וקלוריות');return;}
+  openPov(name,cal,'🍽️',p,c,0);
+  ['cfn','cfc2','cfp2','cfc3'].forEach(id=>document.getElementById(id).value='');
+}
+
+function openPov(name,cal,emoji,p,c,f){
+  cf={name,cal,emoji,p:parseFloat(p),c:parseFloat(c),f:parseFloat(f)};
+  document.getElementById('pname').textContent=emoji+' '+name;
+  document.getElementById('psub').textContent=`${cal} קק"ל/100ג' | ח:${p}ג' פ:${c}ג' ש:${f}ג'`;
+  document.getElementById('pslide').value=100;
+  updP(100);
+  document.getElementById('pov').classList.add('open');
+}
+
+function updP(val){
+  if(!cf)return;
+  document.getElementById('pdisp').textContent=Math.round(cf.cal*val/100)+' קק"ל';
+  document.getElementById('punit').textContent=val+' גרם';
+}
+
+function closePov(e){if(!e||e.target===document.getElementById('pov'))document.getElementById('pov').classList.remove('open');}
+
+function confirmAdd(){
+  if(!cf)return;
+  const grams=parseInt(document.getElementById('pslide').value);
+  const fac=grams/100;
+  const time=document.getElementById('mtime').value;
+  meals.push({name:cf.name,emoji:cf.emoji,cal:Math.round(cf.cal*fac),p:parseFloat((cf.p*fac).toFixed(1)),c:parseFloat((cf.c*fac).toFixed(1)),f:parseFloat((cf.f*fac).toFixed(1)),grams,time,bg:BG[bgi++%BG.length]});
+  saveAll();renderToday();closePov();
+  showToast('✓ '+cf.name+' נוסף!');
+  sw('today');
+  document.getElementById('fsearch').value='';
+  document.getElementById('acont').style.display='';
+  document.getElementById('sres').style.display='none';
+}
+
+function delMeal(i){meals.splice(i,1);saveAll();renderToday();showToast('נמחק 🗑️');}
+function delNote(i){notes.splice(i,1);saveAll();renderToday();renderTips();}
+
+function renderWeek(){
+  const goal=getGoal();
+  const today=wdat.todayCal;
+  const hist=(wdat.history||[]).map(h=>h.cal||0);
+  const all=[...hist,today];
+  const maxC=Math.max(...all,goal,1);
+  const tdow=new Date().getDay();
+  document.getElementById('brow').innerHTML=Array.from({length:7},(_,i)=>{
+    const cal=i<all.length?all[all.length-7+i]||0:0;
+    const isT=i===6;
+    const h=Math.round(cal/maxC*70);
+    const over=cal>goal;
+    return `<div class="bcol${isT?' btoday':''}"><div class="bbar" style="height:${h}px;background:${over?'var(--red)':'var(--green)'};${isT?'outline:2px solid var(--green);outline-offset:1px;':''}"></div><div class="bday">${DS[(tdow-6+i+7)%7]}</div></div>`;
+  }).join('');
+  document.getElementById('gleg').textContent='יעד: '+(sets?sets.goal.toLocaleString('he-IL'):'—');
+  const valid=all.filter(v=>v>0);
+  const avg=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length):0;
+  const onT=all.filter(v=>v>0&&v<=goal).length;
+  const score=onT>=5?'🟢 מצוין':onT>=3?'🟡 טוב':'🔴 שפר';
+  document.getElementById('wstats').innerHTML=`
+    <div class="wst"><div class="wsv">${avg.toLocaleString('he-IL')}</div><div class="wsl">ממוצע יומי (קק"ל)</div></div>
+    <div class="wst"><div class="wsv">${onT}/7</div><div class="wsl">ימים ביעד</div></div>
+    <div class="wst"><div class="wsv">${today.toLocaleString('he-IL')}</div><div class="wsl">היום (קק"ל)</div></div>
+    <div class="wst"><div class="wsv">${score}</div><div class="wsl">דירוג שבוע</div></div>`;
+  const prot=meals.reduce((s,m)=>s+(m.p||0),0);
+  const ins=[];
+  if(prot>=80)ins.push({bg:'var(--gl)',ic:'ti-trending-up',c:'var(--gd)',t:'חלבון מצוין 💪',tx:'אתה עומד ביעד החלבון היום. כך שומרים על שריר!',txc:'var(--green)'});
+  else ins.push({bg:'var(--al)',ic:'ti-meat',c:'var(--ad)',t:'הגדל חלבון',tx:'נסה להוסיף ביצה, גבינה, עוף או טונה לארוחה הבאה.',txc:'var(--amber)'});
+  if(today>goal)ins.push({bg:'var(--rl)',ic:'ti-alert-circle',c:'var(--red)',t:'חרגת מהיעד היום',tx:`חרגת ב-${today-goal} קק"ל. מחר תוכל לאזן.`,txc:'var(--red)'});
+  else if(today<goal*0.4&&today>0)ins.push({bg:'var(--bl)',ic:'ti-info-circle',c:'var(--blue)',t:'אתה יכול לאכול עוד',tx:`נותרו ${goal-today} קק"ל. ודא שאתה אוכל מספיק.`,txc:'var(--blue)'});
+  ins.push({bg:'var(--tl)',ic:'ti-apple',c:'var(--td)',t:'הגדל ירקות',tx:'המטרה: 5 מנות ירקות ופירות ביום.',txc:'var(--teal)'});
+  document.getElementById('wins').innerHTML=ins.map(i=>`<div class="ins-i" style="background:${i.bg}"><i class="ti ${i.ic}" style="color:${i.c}"></i><div><div class="it" style="color:${i.c}">${i.t}</div><div class="ix" style="color:${i.txc}">${i.tx}</div></div></div>`).join('');
+}
+
+function renderProfile(){
+  const pc=document.getElementById('profile-content');
+  if(!sets){pc.innerHTML='<div style="text-align:center;padding:30px 0;color:var(--gray);font-size:13px;">לחץ ⚙️ למעלה כדי להגדיר פרופיל</div>';return;}
+  const lbl={lose:'ירידה במשקל',maintain:'שמירת משקל',gain:'עלייה במשקל'};
+  const ico={lose:'⬇️',maintain:'⚖️',gain:'⬆️'};
+  const bmi=(sets.weight/(sets.height/100)**2).toFixed(1);
+  const diff=sets.targetWeight?Math.abs(sets.weight-sets.targetWeight).toFixed(1):null;
+  const weeks=diff?Math.ceil(diff/0.5):null;
+  pc.innerHTML=`
+    <div class="profile-card">
+      <div class="pc-row">
+        <div class="pc-avatar">${sets.gender==='male'?'👨':'👩'}</div>
+        <div class="pc-info">
+          <h3>${sets.name||'המשתמש שלי'}</h3>
+          <p>${sets.age} שנים • ${sets.weight} ק"ג • ${sets.height} ס"מ</p>
+        </div>
+      </div>
+      <div class="pc-stats">
+        <div class="pcs"><div class="pcs-val">${sets.goal}</div><div class="pcs-lbl">יעד קק"ל / יום</div></div>
+        <div class="pcs"><div class="pcs-val">${bmi}</div><div class="pcs-lbl">BMI</div></div>
+        <div class="pcs"><div class="pcs-val">${ico[sets.goalType]}</div><div class="pcs-lbl">${lbl[sets.goalType]}</div></div>
+      </div>
+    </div>
+    ${sets.targetWeight?`
+    <div class="profile-card">
+      <div class="sh"><span class="stitle">יעד משקל</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:5px;">
+        <div style="flex:1">
+          <div style="font-size:12px;color:var(--gray);margin-bottom:4px;">משקל נוכחי → יעד</div>
+          <div style="font-size:15px;font-weight:700;">${sets.weight} ק"ג ← ${sets.targetWeight} ק"ג</div>
+          <div style="font-size:11px;color:var(--green);margin-top:3px;">הפרש: ${diff} ק"ג • כ-${weeks} שבועות</div>
+        </div>
+        <div style="font-size:36px;">${sets.weight>sets.targetWeight?'🎯':'💪'}</div>
+      </div>
+    </div>`:''} 
+    <div class="profile-card">
+      <div class="sh"><span class="stitle">היום</span></div>
+      <div style="margin-top:5px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-bottom:4px;"><span>קלוריות שנאכלו</span><span id="pc-ate">—</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-bottom:4px;"><span>נותר</span><span id="pc-rem">—</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);"><span>מספר ארוחות</span><span>${meals.length}</span></div>
+      </div>
+    </div>
+    <button class="bgr" style="margin-top:8px;" onclick="openSetup()">✏️ ערוך פרופיל</button>`;
+  const total=meals.reduce((s,m)=>s+m.cal,0);
+  const rem=sets.goal-total;
+  document.getElementById('pc-ate').textContent=total+' קק"ל';
+  document.getElementById('pc-rem').textContent=(rem>0?rem:0)+' קק"ל';
+}
+
+const TIPS_DATA={
+  lose:[
+    {i:'ti-fire',c:'var(--red)',t:'גירעון קלורי — המפתח',x:'ירידה של 0.5 ק"ג בשבוע = גירעון ~500 קק"ל ביום. האפליקציה חישבה בשבילך.'},
+    {i:'ti-meat',c:'var(--red)',t:'הגדל חלבון לשמירת שריר',x:'בזמן ירידה, חלבון גבוה שומר על שריר. כוון ל-1.6-2ג\' לכל ק"ג.'},
+    {i:'ti-clock',c:'var(--amber)',t:'אכול לאט יותר',x:'לוקח 20 דקות לגוף להרגיש שובע. הנח את הכלי ותפסיק לפני פוצץ.'},
+    {i:'ti-droplet',c:'var(--blue)',t:'שתה לפני כל ארוחה',x:'כוס מים לפני ארוחה — מפחית רעב ומוסיף תחושת מלאות.'},
+    {i:'ti-salad',c:'var(--green)',t:'חצי הצלחת — ירקות',x:'ירקות ממלאים, סיבים, מינרלים — כמעט אפס קלוריות.'},
+    {i:'ti-moon',c:'var(--purple)',t:'הימנע מאכילה אחרי 21:00',x:'אם רעב — קוטג\' או ביצה קשה. לא קינדר.'},
+    {i:'ti-ban',c:'var(--red)',t:'הימנע ממשקאות ממותקים',x:'קולה = 140 קק"ל לבקבוק. קולה זירו = 0. זה ההבדל.'},
+  ],
+  maintain:[
+    {i:'ti-scale',c:'var(--green)',t:'שמור על עקביות',x:'שמירת משקל = אורח חיים, לא דיאטה. גמישות ואיזון לאורך זמן.'},
+    {i:'ti-repeat',c:'var(--blue)',t:'כלל 80/20',x:'80% בריא, 20% הנאה. זה מה שמחזיק לאורך שנים.'},
+    {i:'ti-heart',c:'var(--red)',t:'הקשב לגוף שלך',x:'הבחן בין רעב אמיתי לרעב רגשי. אכול כשרעב, עצור כשסבע.'},
+    {i:'ti-run',c:'var(--green)',t:'30 דקות הליכה ביום',x:'שורף ~150-200 קק"ל ומייצב משקל ביעילות.'},
+  ],
+  gain:[
+    {i:'ti-trending-up',c:'var(--green)',t:'עודף קלורי מבוקר',x:'200-300 קק"ל עודף ביום. יותר מזה — רוב הרווח יהיה שומן.'},
+    {i:'ti-meat',c:'var(--red)',t:'חלבון גבוה לבניית שריר',x:'1.8-2.2ג\' חלבון לכל ק"ג משקל. בלי זה — אין שריר.'},
+    {i:'ti-clock',c:'var(--amber)',t:'אכול כל 3 שעות',x:'5-6 ארוחות קטנות עדיפות על 3 גדולות.'},
+    {i:'ti-barbell',c:'var(--blue)',t:'אימוני כוח הכרחיים',x:'בלי כוח — העודף יהפוך לשומן, לא שריר.'},
+    {i:'ti-milk',c:'var(--purple)',t:'מזונות קלוריים בריאים',x:'אגוזים, אבוקדו, שמן זית, גבינות — קלוריות + ערך תזונתי.'},
+  ]
+};
+
+function renderTips(){
+  const g=sets?sets.goalType:'lose';
+  const arr=TIPS_DATA[g]||TIPS_DATA.lose;
+  const lbl={lose:'ירידה במשקל',maintain:'שמירת משקל',gain:'עלייה במשקל'};
+  const ico={lose:'🔥',maintain:'⚖️',gain:'💪'};
+  document.getElementById('tico').textContent=ico[g]||'💡';
+  document.getElementById('ttitle').textContent='טיפים ל'+lbl[g];
+  document.getElementById('tsub').textContent='מותאם אישית למטרה שלך';
+  document.getElementById('tgl').textContent='טיפים ל'+lbl[g];
+  document.getElementById('tlist').innerHTML=arr.map(t=>`<div class="tip-i"><i class="ti ${t.i}" style="color:${t.c}"></i><div><div class="tt">${t.t}</div><div class="tx">${t.x}</div></div></div>`).join('');
+}
+
+function addNote(){
+  const txt=document.getElementById('ntext').value.trim();
+  if(!txt)return;
+  const now=new Date();
+  notes.unshift(`[${now.getDate()}/${now.getMonth()+1}] ${txt}`);
+  if(notes.length>20)notes.pop();
+  saveAll();renderToday();
+  document.getElementById('ntext').value='';
+  showToast('הערה נשמרה ✓');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// INIT
+initData();
+renderCatTabs();
+renderFoodList();
+renderToday();
+renderTips();
+if(sets){updateBadge();}
+else{setTimeout(openSetup,700);}
+const now=new Date();
+document.getElementById('hdate').textContent=`יום ${DY[now.getDay()]}, ${now.getDate()} ב${MO[now.getMonth()]}`;
+</script>
+
+
+</body></html>
